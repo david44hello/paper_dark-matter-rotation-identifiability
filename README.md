@@ -37,5 +37,5 @@ Both archives run entirely offline on standard CPU with no network access requir
 ## Links
 
 - **GitHub (durable repository root):** https://github.com/david44hello/paper_dark-matter-rotation-identifiability
-- **Zenodo (durable all-versions Concept DOI):** *(updated at release)*
-- **Hexagon (durable unversioned URL):** *(updated at release)*
+- **Zenodo (durable all-versions Concept DOI):** https://doi.org/10.5281/zenodo.25181465
+- **Hexagon (durable unversioned URL):** https://hexagonmath.org/2612.01986 *(submitted, awaiting moderation)*
