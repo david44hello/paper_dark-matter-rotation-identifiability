@@ -1,41 +1,17 @@
-# Earth's Rotation Breaks the Dark-Matter Mass--Velocity Degeneracy
+# Two-cycle dark-matter identifiability, Keplerian periodic background elimination, real algebraic-surface & fiber dichotomies, `SO(2N+1)` Harish-Chandra orbital integral, and sharp minimax rates
 
-**Author:** Dave Goel (ORCID: 0009-0008-7568-1943)  
-**Version:** `v1.12` (December 14, 2026)  
-**Copyright:** All rights reserved.
+The compared statement uses only Mathlib definitions, zero custom definitions, zero custom interface structures, and zero custom axioms, and its proof uses zero custom axioms and imports only Mathlib together with the unconditional `DarkMatterRotation` proof modules. Lean proves five unconditional pure-Mathlib mathematical pillars of [*Earth's Rotation Breaks the Dark-Matter Mass–Velocity Degeneracy*](https://doi.org/10.5281/zenodo.25181465): two-cycle `K`-species mass, 3D velocity-measure, and stationary background recovery on any bivariate trigonometric uniqueness set together with the annual-only (`b = 0`) negative control, additive periodic background elimination under arbitrary smooth degree-one orbital clocks `M`, and the oblique Keplerian projection `L_{k,κ,l}` with Parseval tail lower bound and uniform `O_M(1)` fixed-deficit operator norm (Theorems 1–2, Remark 1); the exact real algebraic-surface moment-identifiability dichotomy, quartic ideal generation on the two-cycle surface, `C¹` 3-cycle escape, and fixed-marginal fiber injectivity dichotomy (Theorem 3, Proposition 1); positive-threshold Chebyshev–Stieltjes recovery above `λ > T / (4 C)` and the hidden-origin zero-signal barrier for `T > λ(a+b)²` (Theorem 4); the Cauchy–Binet determinant identity, unconditional type-`B_N` `SO(2N+1)` Harish-Chandra orbital integral, confluent alternating identity, and compactly supported nonnegative `K`-species halo twins with `O(h b^{2K})` uniform spectrum agreement and `2K`-th leading signed recoil moment cancellation (Lemma 1, Theorem 5); and sharp matching minimax rates `Θ(min(1, n^{-1/2} b^{-2K}))` in `ℓ_∞` over separated mixtures `𝒫_sep` and `Θ(min(1, (n^{-1/2} b^{-2K})^{1/(2K-1)}))` in Wasserstein-1 over merging mixtures `𝒫_mrg` (Theorems 6–7).
 
-## Contents
+| Pillar | Verified result |
+|---|---|
+| Two-cycle identifiability & Keplerian projection (Thms 1–2, Rem 1) | Proves full `K`-species mass, 3D velocity-measure, and stationary background recovery on any bivariate trigonometric uniqueness set `S ⊆ ℝ²`, the annual-only (`b = 0`) non-identifiability negative control, full signal and additive periodic background recovery for arbitrary smooth degree-one clocks `M`, and oblique projection `L_{k,κ,l}` recovery with Parseval lower bound and uniform `O_M(1)` fixed-deficit operator norm. |
+| Algebraic-surface & fiber dichotomies (Thm 3, Prop 1) | Proves the exact moment-identifiability dichotomy iff no nonzero polynomial `G ∈ ℝ[c₀, c₁, c₂]` vanishes on `S`, quartic ideal generation (`deg = 4`) on the two-cycle surface, `C¹` 3-cycle escape, and the exact fixed-marginal fiber injectivity dichotomy (`M` dominates no `ε · 1_J dλ`). |
+| Positive energy thresholds (Thm 4) | Proves unrestricted Chebyshev–Stieltjes recovery of the mass marginal above `λ > T / (4 C)` (`C = C_-` under any smooth degree-one clock, or `C = C_+` under non-affine clocks or stationary backgrounds) and the hidden-origin zero-signal barrier for `T > λ (a + b)²`. |
+| `SO(2N+1)` Harish-Chandra orbital integral & `O(h b^{2K})` twins (Lem 1, Thm 5) | Proves the Cauchy–Binet determinant identity for `H_N`, the unconditional type-`B_N` `SO(2N+1)` Harish-Chandra orbital integral, the confluent alternating identity, and compactly supported finite nonnegative `K`-species halo pairs with `O(h b^{2K})` uniform full-spectrum agreement and `2K`-th leading signed recoil moment cancellation. |
+| Sharp separated & merging minimax rates (Thms 6–7) | Proves matching minimax upper and lower `ℓ_∞` rates `Θ(min(1, n^{-1/2} b^{-2K}))` for ordered `λ` (and upper bound for physical masses `m(λ)`) over separated mixtures `𝒫_sep`, and matching Wasserstein-1 rates `Θ(min(1, (n^{-1/2} b^{-2K})^{1/(2K-1)}))` for normalized mass marginals over merging mixtures `𝒫_mrg` (with uniform observation density `p = 1` and efficiency `A = 1`). |
 
-- `paper_S022_v1.12_e1820894.pdf` — Frozen standalone preprint PDF (24 pages, `v1.12`).
-- `paper_S022_v1.12.tex` — Standalone LaTeX source reproducing `paper_S022_v1.12_e1820894.pdf` identically (`pdftotext` verified).
-- `halo-identifiability-replay-v4.tar.gz` — Self-contained offline numerical reproducibility supplement (`12` verified files + `SHA256SUMS`), reproducing all coupled annual--daily moment cancellation, Keplerian nuisance, positive-threshold, detector kinematics, and Harish-Chandra / Haar orbital integral tables on CPU.
-- `halo-deterministic-kl-supplement-v1.tar.gz` — Self-contained deterministic Poisson KL & merging-species supplement (`7` verified files + `SHA256SUMS`), reproducing the $b^{4K}$ minimax scaling wall and merging-species spectral checks on CPU.
-- `SHA256SUMS.txt` — SHA-256 integrity checksums for all release artifacts.
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-## Reproducing All Numerical Verifications Offline
+The sole comparison covers `DarkMatterRotationTarget.dark_matter_rotation_core_theorems` (Theorems 1–7, Remark 1, Proposition 1, and Lemma 1 of the [public `v1.12` preprint commit `8a313d7a`](https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/8a313d7aa94c1a907c474143e00fd91605e1b82c); sole parent `main` `8a313d7aa94c1a907c474143e00fd91605e1b82c`). Within this unified comparison, Theorems 6–7 are stated for uniform observation density `p = 1` and efficiency `A = 1` (with Theorem 6's lower bound on ordered `λ` and upper bound on both `λ` and physical masses `m(λ)`), while the full general-`(p, A)` theorems and companion library declarations are also proved unconditionally in `DarkMatterRotation`; companion offline CPU numerical replay tables remain outside the comparison. The [claim map](lean/CLAIM_MAP.tsv) indexes the compared theorem together with its 10 unconditional component declarations in `DarkMatterRotation`.
 
-### 1. Core Replay Archive (`halo-identifiability-replay-v4.tar.gz`)
-
-```sh
-mkdir halo-replay && tar -xzf halo-identifiability-replay-v4.tar.gz -C halo-replay
-cd halo-replay
-sha256sum -c SHA256SUMS
-python3 replay.py
-```
-
-### 2. Deterministic KL & Merging-Species Supplement (`halo-deterministic-kl-supplement-v1.tar.gz`)
-
-```sh
-tar -xzf halo-deterministic-kl-supplement-v1.tar.gz
-cd deterministic-replay
-sha256sum -c SHA256SUMS
-python3 replay.py
-```
-
-Both archives run entirely offline on standard CPU with no network access required.
-
-## Links
-
-- **GitHub (durable repository root):** https://github.com/david44hello/paper_dark-matter-rotation-identifiability
-- **Zenodo (durable all-versions Concept DOI):** https://doi.org/10.5281/zenodo.25181465
-- **Hexagon (durable unversioned URL):** https://hexagonmath.org/2612.01986 *(submitted, awaiting moderation)*
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

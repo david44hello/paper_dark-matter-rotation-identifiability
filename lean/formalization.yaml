@@ -1,0 +1,192 @@
+version: v0.4
+project:
+  name: Two-cycle dark-matter identifiability, Keplerian periodic background elimination, algebraic-surface and fiber dichotomies, SO(2N+1) Harish-Chandra orbital integral, and sharp minimax rates
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the unconditional DarkMatterRotation proof modules (Core, ModelAndMoments,
+    TwoCycleIdentifiability, KeplerProjection, AlgebraicSurface,
+    FiberDichotomy, ThresholdRecovery, HarishChandraOrbital,
+    HarishChandraPencil, AlmostCoincidentHalos, MinimaxCommon,
+    MinimaxSeparated, and MinimaxMerging). Lean proves five unconditional
+    pure-Mathlib mathematical pillars of Earth's Rotation Breaks the
+    Dark-Matter Mass-Velocity Degeneracy: (1) full K-species mass, 3D
+    velocity-measure, and stationary background recovery on any bivariate
+    trigonometric uniqueness set, the annual-only (b = 0) negative control,
+    full signal and additive periodic background recovery under arbitrary
+    smooth degree-one orbital clocks M, and the oblique Keplerian projection
+    L_{k,kappa,l} with Parseval tail lower bound and uniform O_M(1)
+    fixed-deficit operator norm (Theorems 1-2, Remark 1); (2) exact real
+    algebraic-surface moment-identifiability dichotomy iff no nonzero
+    polynomial G in R[c_0, c_1, c_2] vanishes on S, quartic ideal generation on
+    the two-cycle surface, C^1 3-cycle escape, and exact fixed-marginal fiber
+    injectivity dichotomy (Theorem 3, Proposition 1); (3) unrestricted
+    positive-threshold Chebyshev-Stieltjes recovery above lambda > T/(4C) and
+    the hidden-origin zero-signal barrier for T > lambda(a+b)^2 (Theorem 4);
+    (4) Cauchy-Binet determinant identity for H_N, unconditional type-B_N
+    SO(2N+1) Harish-Chandra orbital integral, confluent alternating identity,
+    and compactly supported finite nonnegative K-species halo pairs with
+    O(h b^{2K}) uniform full-spectrum agreement and 2K-th leading signed recoil
+    moment cancellation (Lemma 1, Theorem 5); and (5) sharp matching minimax
+    l_infinity rates Theta(min(1, n^{-1/2} b^{-2K})) over separated mixtures
+    P_sep (for ordered lambda and upper bound for physical masses m(lambda))
+    and sharp matching Wasserstein-1 rates
+    Theta(min(1, (n^{-1/2} b^{-2K})^{1/(2K-1)})) over merging mixtures P_mrg
+    for uniform observation density p = 1 and efficiency A = 1 (Theorems 6-7).
+    Full general-(p, A) minimax theorems are also proved unconditionally in the
+    DarkMatterRotation library; companion offline CPU numerical replay tables
+    remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [astro-ph.CO, hep-ph, math.ST, math.AP, math.FA]
+  msc2020: [85A05, 44A12, 62G05, 62C20, 22E30, 33C80]
+sources:
+- title: "Earth's Rotation Breaks the Dark-Matter Mass-Velocity Degeneracy"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25181465
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25181465
+  relationship: formalizes
+  note: >-
+    Public v1.12 preprint (main commit 8a313d7aa94c1a907c474143e00fd91605e1b82c),
+    Section 2, Theorems 1-7, Remark 1, Proposition 1, and Lemma 1.
+- title: "Review of mathematics, numerical factors, and corrections for dark matter experiments based on elastic nuclear recoil"
+  authors: [J.D. Lewin, P.F. Smith]
+  id: 10.1016/S0927-6505(96)00047-3
+  type: paper
+  location: https://doi.org/10.1016/S0927-6505(96)00047-3
+  relationship: background
+  note: Foundational formalism for elastic nuclear-recoil direct dark-matter detection spectra.
+- title: "Integrating out astrophysical uncertainties"
+  authors: [Patrick J. Fox, Jia Liu, Neal Weiner]
+  id: 10.1103/PhysRevD.83.103514
+  type: paper
+  location: https://doi.org/10.1103/PhysRevD.83.103514
+  relationship: background
+  note: Halo-independent formulation of direct dark-matter detection recoil spectra.
+- title: "Halo independent comparison of direct dark matter detection data"
+  authors: [Paolo Gondolo, Graciela B Gelmini]
+  id: 10.1088/1475-7516/2012/12/015
+  type: paper
+  location: https://doi.org/10.1088/1475-7516/2012/12/015
+  relationship: background
+  note: Halo-independent comparison methods across direct dark-matter detection experiments.
+- title: "Injectivity Sets for the Radon Transform over Circles and Complete Systems of Radial Functions"
+  authors: [Mark L. Agranovsky, Eric Todd Quinto]
+  id: 10.1006/jfan.1996.0090
+  type: paper
+  location: https://doi.org/10.1006/jfan.1996.0090
+  relationship: background
+  note: Algebraic-variety injectivity characterization for spherical and circular Radon transforms.
+- title: "Optimal estimation of Gaussian mixtures via denoised method of moments"
+  authors: [Yihong Wu, Pengkun Yang]
+  id: 10.1214/19-AOS1873
+  type: paper
+  location: https://doi.org/10.1214/19-AOS1873
+  relationship: background
+  note: Sharp Wasserstein-1 minimax theory for finite-mixture moment estimation.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Two-cycle dark-matter identifiability, Keplerian periodic background elimination, algebraic-surface and fiber dichotomies, SO(2N+1) Harish-Chandra orbital integral, and sharp minimax rates
+  abstract: >-
+    Lean proves five unconditional pure-Mathlib mathematical pillars of Earth's
+    Rotation Breaks the Dark-Matter Mass-Velocity Degeneracy: two-cycle
+    K-species identifiability, b = 0 negative control, additive periodic
+    background elimination, and oblique Keplerian projection L_{k,kappa,l};
+    exact real algebraic-surface and fixed-marginal fiber injectivity
+    dichotomies with two-cycle quartic ideal generation and 3-cycle escape;
+    positive-threshold Chebyshev-Stieltjes recovery above T/(4C) and the
+    hidden-origin barrier; Cauchy-Binet determinant identity, unconditional
+    type-B_N SO(2N+1) Harish-Chandra orbital integral, confluent alternating
+    identity, and compactly supported nonnegative K-species halo twins with
+    O(h b^{2K}) uniform spectrum agreement; and sharp matching separated
+    l_infinity and merging Wasserstein-1 minimax rates in the inhomogeneous
+    Poisson point process experiment, using zero custom definitions and zero
+    custom axioms.
+status:
+  completeness: partial
+  scope: >-
+    DarkMatterRotationTarget.dark_matter_rotation_core_theorems alone is
+    compared. Zero custom definitions, zero custom interface structures, and
+    zero custom axioms appear in RegistryChallenge, which imports only Mathlib
+    and contains one intentional comparison placeholder. RegistrySolution
+    imports Mathlib together with the unconditional DarkMatterRotation library
+    (13 pure-Mathlib modules), with zero open proofs and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone DarkMatterRotationTarget formalization and its
+      unconditional DarkMatterRotation proof modules. Separate Google Gemini
+      sessions independently reviewed the statement, scope, and package and
+      verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The formalization establishes all five unconditional pure-Mathlib
+    analytical pillars of Theorems 1-7, Remark 1, Proposition 1, and Lemma 1
+    with zero custom definitions. In the unified comparison, Theorems 6-7 are
+    stated for uniform observation density p = 1 and efficiency A = 1 (with
+    Theorem 6's lower bound on ordered lambda and upper bound on both lambda
+    and physical masses m(lambda)), while the full general-(p, A) theorems and
+    additional library declarations (including Section 2, minimal differential
+    order N_min = 8, and the quaternionic-pencil 3D representation) are also
+    proved unconditionally in DarkMatterRotation; companion offline CPU
+    numerical replay tables remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent sessions checked all five pillars of
+    DarkMatterRotationTarget.dark_matter_rotation_core_theorems and verified
+    exact scope and printed numbering against public v1.12.
+alignment:
+  namespace: DarkMatterRotationTarget
+  statements:
+  - source: >-
+      (1) Two-cycle K-species mass, 3D velocity-measure, and stationary
+      background recovery on bivariate trigonometric uniqueness sets, annual-only
+      b = 0 negative control, additive periodic background elimination under
+      smooth degree-one orbital clocks M, and oblique Keplerian projection
+      L_{k,kappa,l} bounds (Theorems 1-2, Remark 1). (2) Real algebraic-surface
+      moment-identifiability dichotomy, two-cycle quartic ideal generation, C^1
+      3-cycle escape, and fixed-marginal fiber injectivity dichotomy (Theorem 3,
+      Proposition 1). (3) Unrestricted positive-threshold Chebyshev-Stieltjes
+      recovery above lambda > T/(4C) and hidden-origin zero-signal barrier
+      (Theorem 4). (4) Cauchy-Binet determinant identity, unconditional
+      SO(2N+1) Harish-Chandra orbital integral, confluent alternating identity,
+      and compactly supported finite nonnegative K-species halo twins with
+      O(h b^{2K}) spectrum agreement and 2K-th moment cancellation (Lemma 1,
+      Theorem 5). (5) Sharp matching minimax l_infinity rates over separated
+      mixtures and Wasserstein-1 rates over merging mixtures for uniform
+      p = A = 1 (Theorems 6-7).
+    lean: DarkMatterRotationTarget.dark_matter_rotation_core_theorems
+    module: RegistryChallenge
+    status: proved
