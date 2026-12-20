@@ -45,3 +45,15 @@ Both archives run entirely offline on standard CPU with no network access requir
 - **GitHub (`v3` release tag):** https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/v3
 - **Zenodo (`v3`):** https://doi.org/10.5281/zenodo.25454525 · **Zenodo (`v2`):** https://doi.org/10.5281/zenodo.25349553 · **Zenodo (`v1`):** https://doi.org/10.5281/zenodo.25181466 · **Zenodo (all versions):** https://doi.org/10.5281/zenodo.25181465
 - **Hexagon Math:** https://hexagonmath.org/2612.01986
+
+<!-- TIMESTAMP_PROOFS_START -->
+## Cryptographic Timestamp Proofs
+
+Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
+
+- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (33 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-20 16:11:29 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 16:11 UTC`)
+
+Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
+
+*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
+<!-- TIMESTAMP_PROOFS_END -->
