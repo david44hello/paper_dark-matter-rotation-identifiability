@@ -70,13 +70,21 @@
 
 \begin{center}
 \vspace{-0.85em}
-{\small First version: December 13, 2026.\quad This version: December 13, 2026.}
+{\small \href{https://doi.org/10.5281/zenodo.25181466}{First version: December 13, 2026.}\footnotemark[1]\quad This version: December 20, 2026.}
 \vspace{0.55em}
 \end{center}
 
 \begin{abstract}
-What can one nondirectional nuclear-recoil detector determine about dark matter when masses, species count, 3D velocity laws, and backgrounds are unknown? While a single time-integrated spectrum admits exact mass--velocity rescaling, we prove that joint energy--time resolution across Earth's coupled annual ($a$) and daily ($b$) cycles transforms identifiability and statistical limits. Top mixed annual--daily moments cancel all velocity laws identically, recovering the mass marginal for arbitrary compact mixtures and separating all $K$ masses, individual 3D velocity laws, and stationary or additive periodic solar-day backgrounds on circular and Keplerian orbits. Unrestricted continuous joint measures are identifiable iff the velocity locus avoids every proper real algebraic surface, with explicit order-$2D$ annihilators, sharp minimal order $N_{\min}=8$, and a fixed-marginal fiber dichotomy. For $T>0$, threshold-annihilating kernels recover always-visible populations while Chebyshev kernels recover crossing species above $\lambda>T/(4C)$. Moment estimators and orthogonal Harish-Chandra integrals yield matching minimax rates $\Theta(\min(1, n^{-1/2}b^{-2K}))$ ($n\asymp b^{-4K}$) and $\Theta(\min(1, (n^{-1/2}b^{-2K})^{1/(2K-1)}))$ in $W_1$.
+What can one nondirectional nuclear-recoil detector determine about dark matter when masses, species count, 3D velocity laws, and backgrounds are unknown? While a single time-integrated spectrum admits exact mass--velocity rescaling, we prove that joint energy--time resolution across Earth's coupled annual ($a$) and daily ($b$) cycles transforms identifiability and statistical limits. Top mixed annual--daily moments cancel all velocity laws identically, recovering the mass marginal for arbitrary compact mixtures and separating all $K$ masses, individual 3D velocity laws, and stationary or additive periodic solar-day backgrounds on circular and Keplerian orbits. Unrestricted continuous joint measures are identifiable iff the velocity locus avoids every proper real algebraic surface, with explicit order-$2D$ annihilators, sharp minimal order $N_{\min}=8$, and a fixed-marginal fiber dichotomy. For $T>0$, threshold-annihilating kernels recover always-visible populations while Chebyshev kernels recover crossing species above $\lambda>T/(4C)$. Moment estimators and orthogonal Harish-Chandra integrals yield matching minimax rates $\Theta(\min(1, n^{-1/2}b^{-2K}))$ ($n\asymp b^{-4K}$) and $\Theta(\min(1, (n^{-1/2}b^{-2K})^{1/(2K-1)}))$ in $W_1$. These results are verified in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{\scriptsize Public chronology (all times UTC; \href{https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/main/timestamps}{timestamp proofs} on GitHub):
+\textbf{2026-12-14, 07:32 UTC} --- v1 GitHub (\url{https://github.com/david44hello/paper_dark-matter-rotation-identifiability});
+\textbf{2026-12-14, 07:53 UTC} --- v1 Zenodo \href{https://doi.org/10.5281/zenodo.25181466}{doi:10.5281/zenodo.25181466} (latest \href{https://doi.org/10.5281/zenodo.25181465}{doi:10.5281/zenodo.25181465});
+\textbf{2026-12-14, 08:05 UTC} --- v1 Hexagon \href{https://hexagonmath.org/2612.01986}{hexagon:2612.01986} (live 18:34 UTC);
+\textbf{2026-12-14, 23:03 UTC} --- Lean~4 formalization tagged at \href{https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/v2.01/lean}{GitHub \texttt{v2.01}};
+\textbf{2026-12-17, 22:15 UTC} --- v2 Zenodo \href{https://doi.org/10.5281/zenodo.25349553}{doi:10.5281/zenodo.25349553};
+\textbf{2026-12-20, 15:42 UTC} --- v3 (this version; Zenodo draft staged; Page-1 Lean wording update, math and Lean unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25454525}{doi:10.5281/zenodo.25454525} and GitHub \url{https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/v3}}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{These results are verified in Lean~4 using only Lean's three standard axioms, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Zero custom axioms; Lean source: \url{https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/v2.01/lean} --- Details: the full 10-target Lean~4 library proves unconditionally all mathematical results stated in the Abstract, including finite-mixture and arbitrary compact-mixture identification (Theorem~\ref{thm:ident}), periodic-background separation and Keplerian projection bounds (Theorem~\ref{thm:kepler}), the algebraic-surface dichotomy, explicit order-$2D$ annihilators, sharp minimal order $N_{\min}=8$, quartic ideal, and three-cycle escape (Theorem~\ref{thm:algebraic}), the fiber dichotomy (Proposition~\ref{prop:fiber}), always-visible and threshold-crossing recovery and the hidden-origin barrier (Theorem~\ref{thm:threshold}), the $\mathrm{SO}(2N+1)$ Harish-Chandra orbital integral (Lemma~\ref{lem:pencil}), the halo pairs (Theorem~\ref{thm:halo}), and the matching minimax rates for general phase density and efficiency $(p, A)$ (Theorems~\ref{thm:separated} and~\ref{thm:merging}); a separate narrower comparison wrapper (\texttt{RegistryChallenge} on tag \texttt{v2.01}, $p = A = 1$) covers a subset of these theorems, and the numerical checks of Section~\ref{sec:numerics} lie outside the formalization.}}
 
 \section{Introduction}
 \label{sec:intro}
@@ -921,7 +929,7 @@ Our moment representation~\eqref{eq:moment} relies on contact scattering with sp
 \end{openquestion}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 \begingroup
 \renewcommand{\bibliofont}{\footnotesize\linespread{0.90}\selectfont}
