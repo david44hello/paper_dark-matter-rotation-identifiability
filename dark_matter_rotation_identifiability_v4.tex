@@ -1,0 +1,1079 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usepackage{enumitem,xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,hypertexnames=false,
+  pdftitle={Earth's Rotation Breaks the Dark-Matter Mass-Velocity Degeneracy},
+  pdfauthor={Dave Goel}]{hyperref}
+
+\definecolor{provedGreen}{RGB}{22,124,66}
+\definecolor{provedGreenFill}{RGB}{210,242,222}
+\definecolor{ruledRed}{RGB}{185,36,42}
+\definecolor{ruledRedFill}{RGB}{246,192,196}
+\definecolor{curveBlue}{RGB}{24,84,168}
+\definecolor{curveOrange}{RGB}{204,98,16}
+\definecolor{curvePurple}{RGB}{118,46,158}
+\definecolor{unknownGrey}{RGB}{249,250,252}
+\definecolor{earthBand}{RGB}{218,238,225}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{openquestion}{Open Question}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bZ}{\mathbf{Z}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bY}{\mathbf{Y}}
+
+\title[Earth's Rotation Breaks the Dark-Matter Degeneracy]{Earth's Rotation Breaks the\\Dark-Matter Mass--Velocity Degeneracy}
+\author{Dave Goel}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-0.85em}
+{\small \href{https://doi.org/10.5281/zenodo.25181466}{December 14, 2026, 07:53 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/WENTA.GSOTA}{mathpreprints.org/WENTA.GSOTA}}
+\vspace{0.55em}
+\end{center}
+
+\begin{abstract}
+What can one nondirectional nuclear-recoil detector determine about dark matter when masses, species count, 3D velocity laws, and backgrounds are unknown? While a single time-integrated spectrum admits exact mass--velocity rescaling, we prove that joint energy--time resolution across Earth's coupled annual ($a$) and daily ($b$) cycles transforms identifiability and statistical limits. Top mixed annual--daily moments cancel all velocity laws identically, recovering the mass marginal for arbitrary compact mixtures and separating all $K$ masses, individual 3D velocity laws, and stationary or additive periodic solar-day backgrounds on circular and Keplerian orbits. Unrestricted continuous joint measures are identifiable iff the velocity locus avoids every proper real algebraic surface, with explicit order-$2D$ annihilators, sharp minimal order $N_{\min}=8$, and a fixed-marginal fiber dichotomy. For $T>0$, threshold-annihilating kernels recover always-visible populations while Chebyshev kernels recover crossing species above $\lambda>T/(4C)$. Moment estimators and orthogonal Harish-Chandra integrals yield matching minimax rates $\Theta(\min(1, n^{-1/2}b^{-2K}))$ ($n\asymp b^{-4K}$) and $\Theta(\min(1, (n^{-1/2}b^{-2K})^{1/(2K-1)}))$ in $W_1$ distance.\footnotemark[2]
+\end{abstract}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/WENTA.GSOTA}{mathpreprints.org/WENTA.GSOTA} and \href{https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/main/timestamps}{timestamp proofs}):\begin{itemize}[leftmargin=1.0em,topsep=0pt,itemsep=0pt,parsep=0pt]\raggedright\item \textbf{2026-12-14, 07:53 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25181466}{doi:10.5281/zenodo.25181466} (latest \href{https://doi.org/10.5281/zenodo.25181465}{25181465}) \textperiodcentered{} \href{https://github.com/david44hello/paper_dark-matter-rotation-identifiability}{GitHub} \textperiodcentered{} \href{https://hexagonmath.org/2612.01986}{Hexagon 2612.01986}\item \textbf{2026-12-17, 22:15 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25349553}{doi:10.5281/zenodo.25349553} \textperiodcentered{} \href{https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/v2.01}{GitHub v2.01}\item \textbf{2026-12-20, 16:11 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25454525}{doi:10.5281/zenodo.25454525} \textperiodcentered{} \href{https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/v3}{GitHub v3}\item \textbf{2026-12-22, 14:38 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25530620}{doi:10.5281/zenodo.25530620} \textperiodcentered{} \href{https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/v4}{GitHub v4} \textperiodcentered{} \href{https://mathpreprints.org/WENTA.GSOTA/mv4/}{mv4}\end{itemize}}}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/v2.01/lean} --- all 10 statements (the mass--$\lambda$ bijection and moment identity of Section~2, finite-mixture and arbitrary compact-mixture identification in Theorem~\ref{thm:ident}, periodic-background separation and Keplerian projection bounds in Theorem~\ref{thm:kepler}, the algebraic-surface dichotomy, explicit order-$2D$ annihilators, sharp minimal order $N_{\min}=8$, quartic ideal, and three-cycle escape in Theorem~\ref{thm:algebraic}, the fiber dichotomy in Proposition~\ref{prop:fiber}, always-visible and threshold-crossing recovery and the hidden-origin barrier in Theorem~\ref{thm:threshold}, the $\mathrm{SO}(2N+1)$ Harish-Chandra orbital integral in Lemma~\ref{lem:pencil}, the halo pairs in Theorem~\ref{thm:halo} (for $\eta$ supported in the outer shell), and the matching minimax rates for general phase density and efficiency $(p, A)$ in Theorems~\ref{thm:separated} and~\ref{thm:merging}) are proved unconditionally using only Lean's three standard axioms (\texttt{lake comparator} with \texttt{nanoda}~0.4.32 was run on one combined statement, \texttt{RegistryChallenge}, which takes $p = A = 1$ and omits some of these results, among them the order-$2D$ annihilators, $N_{\min} = 8$, and always-visible recovery; the numerical checks of Section~\ref{sec:numerics} lie outside the formalization).}}
+
+\section{Introduction}
+\label{sec:intro}
+
+Inferring the particle properties of dark matter from direct nuclear-recoil experiments without assuming a parametric Galactic halo model---the \emph{halo-independent} program---is a central inverse problem in astroparticle physics. In standard elastic contact scattering (with speed-independent total cross section) of a dark-matter particle of mass $m$ off a stationary target nucleus of mass $m_N$, a relative velocity $\bu = \bv - \bc(t)$ produces a uniform recoil-energy distribution (after dividing out the nuclear form factor and detector response) up to the kinematic endpoint $q = \lambda |\bv - \bc(t)|^2$, where $\lambda = 2\mu(m, m_N)^2 / m_N$ and $\mu = m m_N / (m + m_N)$ is the reduced mass. For a single species of mass $m$, the divided differential recoil rate at fixed laboratory velocity $\bc(t)$ depends on the three-dimensional velocity distribution solely through the one-dimensional inverse-speed integral $\eta(v_{\min}, t) = \int_{|\bv-\bc(t)| \ge v_{\min}} |\bv-\bc(t)|^{-1}\,d\nu(\bv)$; for multiple species, the observed spectrum is a superposition over masses.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=topax,
+  width=0.88\textwidth,
+  height=4.35cm,
+  xmin=10, xmax=200,
+  ymin=0, ymax=205,
+  xtick={20,50,100,150,200},
+  ytick={0,50,100,150,200},
+  tick align=outside,
+  tick pos=left,
+  after end axis/.code={\draw[black, line width=0.45pt] (rel axis cs:0,0) rectangle (rel axis cs:1,1);},
+  ylabel={Mass $m$ (GeV)},
+  ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  grid=both,
+  major grid style={gray!22},
+  title style={font=\bfseries\footnotesize, at={(0.5,1.03)}, anchor=south},
+  title={(a) Prior single-target halo-independent methods ($^{131}\mathrm{Xe}$, rotating Earth)}
+]
+  \path[name path=botcapTop] (axis cs:10,0) -- (axis cs:200,0);
+  \path[name path=topcapTop] (axis cs:10,205) -- (axis cs:200,205);
+  \addplot[name path=mminTop, line width=1.5pt, dashed, ruledRed] coordinates
+    {(10,4.29) (15,6.30) (20,8.23) (30,11.85) (40,15.20) (50,18.30) (75,25.14) (100,30.91) (125,35.85) (150,40.12) (175,43.85) (200,47.15)};
+  \addplot[ruledRedFill, opacity=0.62] fill between[of=botcapTop and mminTop];
+  \addplot[gray!20] fill between[of=mminTop and topcapTop];
+
+  \draw[|->, >=stealth, line width=1.6pt, black!75] (axis cs:100,31) -- (axis cs:100,198);
+
+  \node[font=\bfseries\scriptsize, text=black!80, fill=white, fill opacity=0.94, text opacity=1, draw=gray!55, rounded corners=2pt, inner sep=1.8pt, align=center] at (axis cs:54,134)
+    {Prior single-target methods\\(Drees--Shan 2008; Fox et al.\ 2011):\\all $m \ge m_{\min}$ fit same spectrum};
+
+  \node[font=\bfseries\scriptsize, text=black!80, fill=white, fill opacity=0.94, text opacity=1, draw=gray!55, rounded corners=2pt, inner sep=1.8pt, align=center] (slicebox) at (axis cs:154,134)
+    {At $m_{\mathrm{true}} = 100\text{ GeV}$:\\$[31\text{ GeV}, \infty)$ allowed};
+  \draw[->, >=stealth, thick, black!75] (slicebox.west) -- (axis cs:104,134);
+
+  \node[font=\bfseries\scriptsize, text=ruledRed!90!black, anchor=center] at (axis cs:154,19) {Excluded ($v > v_{\mathrm{esc}}$)};
+\end{axis}
+
+\begin{axis}[
+  name=botax,
+  at={(topax.below south west)},
+  anchor=above north west,
+  yshift=-0.72cm,
+  width=0.88\textwidth,
+  height=4.35cm,
+  xmin=10, xmax=200,
+  ymin=0, ymax=205,
+  xtick={20,50,100,150,200},
+  ytick={0,50,100,150,200},
+  tick align=outside,
+  tick pos=left,
+  after end axis/.code={\draw[black, line width=0.45pt] (rel axis cs:0,0) rectangle (rel axis cs:1,1);},
+  xlabel={True dark-matter mass $m_{\mathrm{true}}$ (GeV)},
+  ylabel={Mass $m$ (GeV)},
+  xlabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  grid=both,
+  major grid style={gray!22},
+  legend columns=3,
+  legend style={at={(0.5,-0.44)}, anchor=north, font=\scriptsize, cells={anchor=west}, column sep=6pt, draw=gray!50, fill=white},
+  title style={font=\bfseries\footnotesize, at={(0.5,1.03)}, anchor=south},
+  title={(b) This paper (Theorem~\ref{thm:ident}): exact mass recovery ($^{131}\mathrm{Xe}$, rotating Earth)}
+]
+  \path[name path=botcapBot] (axis cs:10,0) -- (axis cs:200,0);
+  \path[name path=topcapBot] (axis cs:10,205) -- (axis cs:200,205);
+  \addplot[name path=mminBot, line width=1.5pt, dashed, ruledRed, forget plot] coordinates
+    {(10,4.29) (15,6.30) (20,8.23) (30,11.85) (40,15.20) (50,18.30) (75,25.14) (100,30.91) (125,35.85) (150,40.12) (175,43.85) (200,47.15)};
+  \addplot[ruledRedFill, opacity=0.62, forget plot] fill between[of=botcapBot and mminBot];
+  \addplot[ruledRedFill, opacity=0.34, forget plot] fill between[of=mminBot and topcapBot];
+
+  \addlegendimage{area legend, fill=gray!25, draw=gray!60}
+  \addlegendentry{Ambiguous (prior)}
+  \addlegendimage{area legend, fill=ruledRedFill, draw=ruledRed, dashed}
+  \addlegendentry{Excluded / ruled out}
+  \addplot[line width=2.4pt, provedGreen] coordinates {(10,10) (200,200)};
+  \addlegendentry{Exact $m = m_{\mathrm{true}}$ (Thm.~\ref{thm:ident})}
+
+  \addplot[only marks, mark=*, mark size=2.8pt, provedGreen!85!black, forget plot] coordinates {(100,100)};
+
+  \node[font=\bfseries\scriptsize, text=provedGreen!75!black, fill=white, fill opacity=0.95, text opacity=1, draw=provedGreen!50, rounded corners=2pt, inner sep=1.8pt, align=center] (resbox) at (axis cs:54,152)
+    {At $100\text{ GeV}$:\\$[31\text{ GeV}, \infty) \to 100\text{ GeV}$};
+  \draw[->, >=stealth, thick, provedGreen!80!black] (resbox.south east) -- (axis cs:95,105);
+
+  \node[font=\bfseries\scriptsize, text=provedGreen!75!black, fill=white, fill opacity=0.95, text opacity=1, draw=provedGreen!50, rounded corners=2pt, inner sep=1.8pt, align=center] (thmbox) at (axis cs:162,94)
+    {This paper (Thm.~\ref{thm:ident}):\\exact $m = m_{\mathrm{true}}$ recovery};
+  \draw[->, >=stealth, thick, provedGreen!80!black] (thmbox.north) -- (axis cs:162,152);
+
+  \node[font=\bfseries\scriptsize, text=ruledRed!90!black, anchor=center] at (axis cs:154,19) {Prior excluded ($v > v_{\mathrm{esc}}$)};
+\end{axis}
+\end{tikzpicture}
+\caption{Halo-independent dark-matter mass recovery on a single $^{131}\mathrm{Xe}$ detector on the rotating Earth ($a = 29.78\text{ km/s}$, $b = 0.343\text{ km/s}$ at LNGS; compact halo $V_{\mathrm{true}} = 350\text{ km/s}$, Galactic lab escape ceiling $v_{\mathrm{esc}} = 780\text{ km/s}$). \emph{Top (a):} Prior single-target halo-independent analyses~\cite{Drees2008,Fox2011a,Fox2011b,HerreroGarcia2015} exclude only $m < m_{\min}(m_{\mathrm{true}})$ (pale red, $v > v_{\mathrm{esc}}$) and leave the entire gray region $m \ge m_{\min}(m_{\mathrm{true}})$ degenerate with rescaled velocity halos (at $m_{\mathrm{true}} = 100\text{ GeV}$, every mass in $[31\text{ GeV}, \infty)$ fits the same spectrum; prior daily-modulation analyses~\cite{Lee2013} assumed a halo model or anisotropic targets~\cite{Blanco2026}). \emph{Bottom (b):} On the same detector and rotating Earth, exploiting Earth's coupled annual--daily cross-term (Theorem~\ref{thm:ident}) keeps the prior escape-speed exclusion intact, rules out all off-diagonal masses $m \neq m_{\mathrm{true}}$ (light rose), and collapses the entire degeneracy onto the exact green diagonal $m = m_{\mathrm{true}}$. Figure~\ref{fig:beat_signal} shows the coupled beat signal separating $20, 50, 100\text{ GeV}$; minimax $\KL \asymp b^{4K}$ exposure costs appear in Figures~\ref{fig:separated_kl}--\ref{fig:merging_kl}.}
+\label{fig:before_after}
+\end{figure}
+
+Prior literature established key structural features of time-integrated and directional analyses and developed complementary inversion methods:
+\begin{enumerate}
+\item \emph{Single-spectrum mass--velocity rescaling and multi-target inversion.} Drees and Shan~\cite{Drees2007} introduced weighted recoil-energy moments to reconstruct moments of the speed distribution and noted the sensitivity of high moments to rare high-energy recoils. In their mass-determination analysis, Drees and Shan~\cite{Drees2008} emphasized that for a single speed spectrum any change of particle mass can be absorbed by rescaling the unknown velocity distribution, and consequently constructed a halo-independent mass estimator combining at least two distinct target nuclei ($m_{N,1} \neq m_{N,2}$). Fox, Kribs, and Tait~\cite{Fox2011a} and Fox, Liu, and Weiner~\cite{Fox2011b} introduced general halo-independent comparison methods across direct-detection experiments, showing that a single time-integrated spectrum constrains $m$ from below (given a finite escape speed) while leaving heavier masses degenerate with rescaled velocity integrals. Gondolo and Gelmini~\cite{Gondolo2012} formalized halo-independent comparisons across experiments, Gelmini, Huh, and Witte~\cite{Gelmini2017} established a unified convex-hull / Fenchel--Eggleston stream-extremal formalism for halo-independent likelihoods, and Ibarra and Rappelt~\cite{Ibarra2017} and Catena, Ibarra, Rappelt, and Wild~\cite{Catena2018} formulated linear-programming rate extrema across effective-field-theory operators. Complementary studies addressed multi-target polynomial speed reconstruction~\cite{Kavanagh2013}, two-signal astrophysics-independent reconstruction~\cite{HerreroGarcia2019}, multi-component parametric sensitivity studies~\cite{HerreroGarcia2017}, cosmological halo-variance audits~\cite{Folsom2025,Shao2026}, and low-velocity time-averaged quantum-sensor response functions~\cite{Chen2026}.
+\item \emph{Dimensional projection and temporal modulation.} Gondolo~\cite{Gondolo2002} proved that \emph{directional} recoil spectra yield the three-dimensional Radon transform of the velocity distribution, motivating directional basis methods~\cite{Kavanagh2015} (noting that directional sensitivity may be needed to infer the full three-dimensional velocity law). For \emph{nondirectional} detectors, Herrero-Garcia~\cite{HerreroGarcia2015} derived halo-independent modulation--rate inequalities from annual motion, while Lee, Lisanti, and Safdi~\cite{Lee2013} computed higher annual harmonics and daily modulation in nondirectional rates (with their leading daily-modulation analysis neglecting coupled orbital motion). Blanco, Foster, Kahn, and Lillard~\cite{Blanco2026} analyzed the discovery significance of daily modulation in anisotropic targets against modulating backgrounds, deriving $n_{\mathrm{exp}}^{1/2}$ significance scaling without background-rate saturation in the background-dominated regime.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{5.9cm} >{\raggedright\arraybackslash}p{2.7cm} @{}}
+\toprule
+\textbf{Pillar} & \textbf{Prior Literature} & \textbf{This Paper (Main Results)} & \textbf{Verifications} \\
+\midrule
+\textbf{\S\ref{sec:twocycle}--\ref{sec:kepler}} Single-Target \& Keplerian Recovery & Single-spectrum mass--velocity rescaling~\cite{Drees2008,Fox2011a}; multi-target~\cite{HerreroGarcia2019,Kavanagh2013} \& directional Radon~\cite{Gondolo2002}; uncoupled daily harmonics~\cite{Lee2013} \& anisotropic daily discovery~\cite{Blanco2026}. & Exact mass marginal for arbitrary compact $\rho$; full $K$-species masses, 3D $\rho_j$ \& stationary/periodic solar-day $B$ on circular \& Keplerian orbits ($O_M(1)$ Parseval norm). & 60-digit $K{=}2$ 5-stream recovery ($\le 1.18\times 10^{-50}$; Kepler diff $\le 7.2\times 10^{-53}$) \& 10/10 Parseval bounds. \\
+\textbf{\S\ref{sec:algebraic}--\ref{sec:fiber}} Algebraic Surface \& Fiber & Open geometric condition for unrestricted continuous $\rho(\lambda,\bv)$. & Exact iff no polynomial $G(\bc)\equiv 0$ on $S$; explicit order-$2D$ annihilator $L_G$; sharp $N_{\min}{=}8$ on quartic 2-cycle surface; fiber iff $M\ngeq\epsilon\mathbf{1}_J\,d\lambda$. & 60-digit harmonic-Laplacian identity ($\le 2.04\times 10^{-56}$). \\
+\textbf{\S\ref{sec:threshold}} Positive Thresholds $T>0$ & Time-averaged low-threshold probes~\cite{Chen2026}; finite-$T$ multi-target bounds~\cite{Gelmini2017}. & Always-visible kernel $W_k(E)=E^{k-1/2}(E-T)$; monic Chebyshev + Stieltjes recovery above $\lambda>T/(4C)$ vs.\ hidden-origin barrier $T>\lambda(a+b)^2$. & 60-digit always-visible ($\le 2.75\times 10^{-54}$) \& 3-species crossing ($1.16\times 10^{-9}$ at $k{=}22$). \\
+\textbf{\S\ref{sec:harish}--\ref{sec:minimax}} $SO(2N{+}1)$ Minimax Laws & Upper-rate sensitivity of high moments noted qualitatively~\cite{Drees2007}; no minimax lower bound. & Quaternionic-pencil $SO(2N{+}1)$ Harish-Chandra orbital pairs giving sharp $\Theta(\min(1,n^{-1/2}b^{-2K}))$ separated \& $\Theta(\min(1,(n^{-1/2}b^{-2K})^{1/(2K-1)}))$ merging $W_1$ laws. & 16/16 70-digit intervals; exact rational Schur to $t^{20}$; $3\times 10^6$ Haar draws. \\
+\textbf{\S\ref{sec:numerics}} Full-Spectrum KL \& Regimes & No full-spectrum non-asymptotic KL benchmark or physical cutoff table. & Direct Fourier full-spectrum KL confirms all 9 slopes ($4K$, $2(2K-1)$) within $0.005$; terrestrial $^{131}\mathrm{Xe}$/$^{73}\mathrm{Ge}$/$^{40}\mathrm{Ar}$ scales anchored. & 87 deterministic KL cases (60 primary + 27 Fig.~\ref{fig:merging_kl} sweep); 5 terrestrial target/site benchmarks. \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{Summary of prior literature and main results across the five interlocked pillars of this paper. All numerical verifications are independently reproduced across two companion archives.}
+\label{tab:pillars}
+\end{table}
+
+Four concrete mathematical questions remained open for a \emph{single nondirectional isotropic target} retaining joint energy--time resolution $(E, t)$:
+\begin{enumerate}
+\item[(Q1)] \emph{Multi-species mass and 3D velocity identifiability from coupled annual and daily cycles:} While a single time-integrated spectrum admits exact mass--speed rescaling, a time-resolved detector observes a family of spectra indexed by Earth's laboratory velocity $\bc(t)$, which superposes two tilted circular motions (annual orbit of amplitude $a$ and sidereal daily rotation of amplitude $b$). Does the coupled cross-term between these two motions break both mass--velocity rescaling and nondirectional projection ambiguities on a single isotope---for an arbitrary finite mixture of $K$ dark-matter species with distinct, unknown, anisotropic three-dimensional velocity distributions, unknown stationary or additive periodic solar-day backgrounds, and a nonzero Keplerian orbital eccentricity $e > 0$?
+\item[(Q2)] \emph{Exact geometric boundary and optimal local obstruction for continuous mass--velocity correlations:} For unrestricted continuous joint mass--velocity measures $\rho(\lambda, \bv)$, what is the exact necessary and sufficient geometric condition on the sampled laboratory velocity set $S \subset \R^3$ for full joint identifiability, and what is the minimal differential order of local non-identifiability on Earth's two-cycle surface?
+\item[(Q3)] \emph{Positive recoil-energy thresholds $T > 0$:} When recoils are observed only above a positive energy threshold $T > 0$, which populations remain identifiable---both when support stays strictly above threshold and when arbitrary components cross or sit permanently below threshold?
+\item[(Q4)] \emph{Sharp minimax statistical exposure laws:} Given that coupled annual--daily harmonics identify $K$ dark-matter masses in exact data on a single target, what is the sharp minimax statistical rate over \emph{all} estimators as $b \to 0$---both for separated masses and for merging masses without a minimum gap---and can compactly supported nonnegative three-dimensional physical halo pairs realize the matching information-theoretic lower bound?
+\end{enumerate}
+
+We answer (Q1)--(Q4) within the stated elastic contact model through seven theorems (Theorems~\mbox{\ref{thm:ident}--\ref{thm:merging}}) and Proposition~\ref{prop:fiber}, supported by high-precision numerical verifications and physical detector kinematics. Figures~\ref{fig:before_after}--\ref{fig:beat_signal} illustrate the quantitative resolution and coupled beat mechanism, and Table~\ref{tab:pillars} contrasts prior work against our five interlocked pillars.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth,
+  height=4.45cm,
+  xmin=-8, xmax=368,
+  ymin=-12.8, ymax=12.8,
+  xtick={0,90,180,270,360},
+  xticklabels={$0^\circ$,$90^\circ$,$180^\circ$,$270^\circ$,$360^\circ$},
+  ytick={-10,-5,0,5,10},
+  tick align=outside,
+  tick pos=left,
+  xlabel={Annual--daily beat phase $\phi = \alpha - \delta$ ($^{131}\mathrm{Xe}$ at LNGS)},
+  ylabel={Signal $\mathcal{M}_1(\phi)$ (eV)},
+  xlabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  grid=both,
+  major grid style={gray!22},
+  legend columns=3,
+  legend style={at={(0.5,-0.42)}, anchor=north, font=\scriptsize, cells={anchor=west}, column sep=6pt, draw=gray!50, fill=white},
+  title style={font=\bfseries\footnotesize, at={(0.5,1.03)}, anchor=south},
+  title={Coupled annual--daily beat signal on $^{131}\mathrm{Xe}$ (LNGS): exact mass separation}
+]
+  \addplot[line width=2.0pt, dashdotted, provedGreen, domain=0:360, samples=91, mark=triangle*, mark size=1.9pt, mark repeat=15, mark options={fill=provedGreen, draw=provedGreen, solid}]
+    {10.791 * cos(x)};
+  \addlegendentry{$100\text{ GeV}$ ($\pm 10.8\text{ eV}$)}
+
+  \addplot[line width=1.8pt, dashed, curveBlue, domain=0:360, samples=91, mark=square*, mark size=1.6pt, mark repeat=15, mark options={fill=white, draw=curveBlue, solid}]
+    {4.494 * cos(x)};
+  \addlegendentry{$50\text{ GeV}$ ($\pm 4.5\text{ eV}$)}
+
+  \addplot[line width=2.0pt, ruledRed, domain=0:360, samples=91, mark=*, mark size=1.6pt, mark repeat=15]
+    {1.055 * cos(x)};
+  \addlegendentry{$20\text{ GeV}$ ($\pm 1.1\text{ eV}$)}
+
+  \node[font=\bfseries\scriptsize, text=gray!75!black, anchor=center, fill=white, fill opacity=0.92, text opacity=1, draw=gray!35, rounded corners=2pt, inner sep=2.5pt, align=center] at (axis cs:180,7.8)
+    {Amplitude $\propto \lambda(m)$ only\\(unknown 3D velocity halo cancels; Thm.~\ref{thm:ident})};
+  \node[font=\bfseries\scriptsize, text=ruledRed, anchor=south, fill=white, fill opacity=0.9, text opacity=1, inner sep=1pt] at (axis cs:180,0.4) {$20\text{ GeV}$ ($1.0\times$)};
+  \node[font=\bfseries\scriptsize, text=curveBlue, anchor=center, fill=white, fill opacity=0.9, text opacity=1, inner sep=1pt] at (axis cs:180,-7.4) {$50\text{ GeV}$ ($4.3\times$)};
+  \node[font=\bfseries\scriptsize, text=provedGreen!75!black, anchor=west, fill=white, fill opacity=0.9, text opacity=1, inner sep=1pt] at (axis cs:242,-10.3) {$100\text{ GeV}$ ($10.2\times$)};
+\end{axis}
+\end{tikzpicture}
+\caption{Coupled annual--daily beat mechanism of Theorem~\ref{thm:ident} on a single $^{131}\mathrm{Xe}$ detector at LNGS ($a = 29.78\text{ km/s}$, $b = 0.343\text{ km/s}$) for three dark-matter species ($20, 50, 100\text{ GeV}$, $\int d\rho = 1$, halos $f_j(v)\propto(V_j^2-v^2)_+$ with $V_j = 527.8, 255.7, 165.0\text{ km/s}$) sharing the identical static $E_{\max} = 15\text{ keV}$ recoil spectrum (prior bound $m \ge 12.85\text{ GeV}$). The leading mixed annual--daily recoil moment $\mathcal{M}_1(\phi) = 2\operatorname{Re}([z^1 w^1]Q_1\,e^{i\phi}) = \lambda(m)\,ab(1+d)\cos\phi$ cancels every unknown 3D halo detail identically and separates the three masses cleanly ($\pm 1.1$, $\pm 4.5$, $\pm 10.8\text{ eV}$, exact ratio $1.0 : 4.3 : 10.2$, Eq.~\eqref{eq:top_harmonic}).}
+\label{fig:beat_signal}
+\end{figure}
+
+\section{Physical Model, Observables, and Recoil-Moment Representation}
+\label{sec:model}
+
+Work in fixed velocity and energy units (setting $c_{\mathrm{light}} = 1$; in ordinary speed units replace speeds $u$ by $u/c_{\mathrm{light}}$ or absorb the conversion into $\lambda$). For a target nucleus of known mass $m_N > 0$ and a dark-matter particle of mass $m > 0$ undergoing elastic contact scattering whose form-factor-divided differential cross section is flat in recoil energy (with speed-independent total cross section) at relative speed $u = |\bv - \bc|$, the kinematic recoil-energy endpoint is $q = \lambda u^2$, where
+\[
+\lambda \;=\; \frac{2}{m_N}\left(\frac{m m_N}{m + m_N}\right)^2.
+\]
+As a function of $m \in (0, \infty)$, $\lambda(m)$ is strictly increasing with strictly positive derivative on every compact interval of positive finite masses, approaching saturation $2 m_N$ (in $c_{\mathrm{light}} = 1$ units) as $m \to \infty$. Fix a nondegenerate compact parameter interval $I = [\lambda_-, \lambda_+]$ with $0 < \lambda_- < \lambda_+ < 2m_N$; on $I$, the change of variables between $\lambda$ and physical mass $m$ is bi-Lipschitz.
+
+Assume the nuclear form factor $F^2(E)$ and instrumental response are known, positive, and divided out on the observed recoil-energy interval $[T, U]$ with $0 \le T < U$. Let $\nu$ be a finite positive Borel measure on $I \times \R^3$ absorbing all velocity-independent and energy-independent species normalizations (local mass density and scattering cross section per species, which remain confounded in the interaction-weighted measure). Write $d\rho(\lambda, \bv) = \sqrt{\lambda}\,d\nu(\lambda, \bv)$, and assume $\rho$ is supported on $I \times \{|\bv| \le V\}$ for a compact velocity envelope $V > 0$. Setting
+\[
+P(\bv, \bc) = |\bv - \bc|^2, \qquad q = \lambda P(\bv, \bc), \qquad
+K(E, q) = \frac{\mathbf{1}\{0 < E \le q\}}{\sqrt{q}} \quad (q > 0), \qquad K(E, 0) = 0,
+\]
+the divided differential recoil rate at laboratory velocity $\bc$ (with stationary divided background $B(E)$) is
+\[
+R(E, \bc) \;=\; B(E) + \int K(E, q)\,d\rho(\lambda, \bv), \qquad T \le E \le U,
+\]
+where $B$ is integrable on $[T, U]$. When a phase-dependent background is allowed (Theorem~\ref{thm:kepler}), we write $B(E, \alpha, \delta)$ and $R(E, \alpha, \delta)$ directly as functions of the phase pair $(\alpha, \delta)$, since a self-intersecting velocity surface can reach the same velocity $\bc$ at distinct phase pairs. Because $\sqrt{\lambda}/\sqrt{q} = 1/|\bv-\bc|$ off $\bv = \bc$ and zero relative velocity produces no positive-energy recoils, this representation coincides with the standard elastic recoil rate and accommodates arbitrary discrete velocity streams (Dirac atoms) as well as smooth halos. Throughout, $U < \infty$ is chosen at least as large as all admissible signal endpoints $q$ (or $U = \infty$ with finite background moments for unbounded velocity sets in Theorem~\ref{thm:algebraic}). Equality of exact observations means equality as energy measures at each sampled velocity (or almost everywhere in phase for a design equivalent to normalized torus measure).
+
+At zero threshold ($T = 0$), for every integer $k \ge 1$ define the weighted recoil moment
+\begin{equation}
+Q_k(\bc) \;:=\; \left(k + \tfrac{1}{2}\right)\int_0^U E^{k - 1/2} R(E, \bc)\,dE
+\;=\; B_k + \int \lambda^k P(\bv, \bc)^k\,d\rho(\lambda, \bv),
+\label{eq:moment}
+\end{equation}
+where $B_k = (k + \tfrac{1}{2})\int_0^U E^{k-1/2} B(E)\,dE$ (and analogously $Q_k(\alpha, \delta)$ and $B_k(\alpha, \delta)$ in Theorem~\ref{thm:kepler}). Indeed, for every $q > 0$, $(k + \tfrac{1}{2})\int_0^q E^{k-1/2} q^{-1/2}\,dE = q^k$, and the identity also holds at $q = 0$ since $k \ge 1$ and $K(E, 0) = 0$. Because $K(E, q) \le E^{-1/2}$ pointwise for $E > 0$ and $\rho$ is finite with bounded $q$, Tonelli's and Fubini's theorems justify interchanging the integrals for both positive signals and signed differences without excluding velocity atoms at $\bv = \bc$. Throughout the paper we denote the unnormalized spherical sinc function by $j_0(u) := \sin(u)/u$ ($j_0(0) = 1$).
+
+\section{Exact Nonparametric Identification and Real Algebraic-Surface Classification}
+\label{sec:ident}
+
+\subsection{Two Tilted Velocity Cycles and Multi-Species Recovery}
+\label{sec:twocycle}
+
+Consider a laboratory velocity traversing the parametrized (generally self-intersecting) two-cycle surface obtained by superposing two tilted circular motions (absorbing any constant Galactic or Solar drift into $\bv$):
+\begin{equation}
+\begin{aligned}
+\bc(\alpha, \delta) &= a(\be_1\cos\alpha + \be_2\sin\alpha) + b(\be_1\cos\delta + \be_3\sin\delta), \\
+&\qquad a, b > 0, \quad |\be_i| = 1, \quad \be_1 \perp \be_2, \be_3, \quad d := \be_2 \cdot \be_3 \in (-1, 1).
+\end{aligned}
+\label{eq:twocycle}
+\end{equation}
+Here $\be_1$ lies along the intersection of the orbital and equatorial planes, and $|d| < 1$ states that the two planes are distinct (for Earth's axial tilt $\varepsilon \approx 23.44^\circ$, $d = \cos\varepsilon \approx 0.9175$).
+
+\needspace{5\baselineskip}
+\begin{theorem}[Single-Target Two-Cycle Identifiability]
+\label{thm:ident}
+Assume the laboratory velocity follows~\eqref{eq:twocycle} over the full two-phase torus $\T^2$ (or any uniqueness set for finite bivariate trigonometric polynomials on $\T^2$) and $T = 0$ with an unknown stationary background $B(E)$. Then the exact recoil spectra $R(E, \bc)$ uniquely determine:
+\begin{enumerate}
+\item the entire interaction-weighted $\lambda$ marginal $M$ of $\rho$ on $I = [\lambda_-, \lambda_+]$ (for arbitrary compact mixtures, continuous or discrete); and
+\item for every finite mixture $\rho = \sum_{j=1}^K \delta_{\lambda_j} \otimes \rho_j$ with distinct $\lambda_j \in I$ and positive weights $\rho_j(\R^3) > 0$ (with $K$ unknown a priori), the number of species $K$, every mass parameter $\lambda_j$, every individual three-dimensional velocity measure $\rho_j$, and the stationary background $B(E)$ as an energy measure on the observed window $(0, U]$.
+\end{enumerate}
+(Populations sharing the exact same $\lambda$ combine into a single measure $\rho_j$.)
+\end{theorem}
+
+\begin{proof}
+Set $z = e^{i\alpha}$ and $w = e^{-i\delta}$. Expanding $P(\bv, \bc) = |\bv|^2 + |\bc|^2 - 2\bv\cdot\bc$ using $\be_1 \perp \be_2, \be_3$ gives
+\[
+|\bc|^2 \;=\; a^2 + b^2 + ab(1 + d)\cos(\alpha - \delta) + ab(1 - d)\cos(\alpha + \delta).
+\]
+Thus, for each fixed $\bv$, $P(\bv, \bc)$ is a Laurent polynomial in $(z, w)$ of bidegree at most $(1, 1)$ in each sign, and its unique $(1, 1)$ coefficient is $C_+ := ab(1+d)/2 > 0$, independent of $\bv$ (because $-2\bv\cdot\bc$ has Laurent support only on $\{(\pm 1, 0), (0, \pm 1)\}$). Choosing $w = e^{i\delta}$ instead yields the companion extreme coefficient $C_- := ab(1-d)/2 > 0$. In either orientation, the unique way to achieve bidegree $(k, k)$ in $P(\bv, \bc)^k$ is to select the $(1, 1)$ monomial in every factor. Because $B_k$ is independent of $(\alpha, \delta)$ and $k \ge 1$, extracting the $(k, k)$ Fourier coefficient from~\eqref{eq:moment} gives
+\begin{equation}
+[z^k w^k]\, Q_k \;=\; C^k \int \lambda^k\,d\rho(\lambda, \bv) \;=\; C^k \int_I \lambda^k\,dM(\lambda), \qquad k \ge 1.
+\label{eq:top_harmonic}
+\end{equation}
+Every positive moment $\int_I \lambda^k\,dM(\lambda)$ ($k \ge 1$) is therefore uniquely determined. Since $I \subset (0, \infty)$ is compact, for any continuous $f \in C(I)$ the function $f(\lambda)/\lambda$ is uniformly approximable by polynomials on $I$, so the moments~\eqref{eq:top_harmonic} uniquely determine the finite measure $M$ on $I$. In particular, for two candidate marginals each supported on at most $K$ points, moments $k = 1, \dots, 2K$ already determine $M$ uniquely: the $\lambda$-weighted difference of the two marginals is supported on at most $2K$ points and has zero moments of orders $0, \dots, 2K-1$, forcing it to vanish by Lagrange interpolation.
+
+Now suppose $\rho = \sum_{j=1}^K \delta_{\lambda_j} \otimes \rho_j$ has finite mass support (taking the union of supports when comparing two candidate finite mixtures). Fix any nonnegative integer deficits $p, q' \ge 0$ and write $P = C z w (1 + V_0)$, where every monomial in $V_0(\bv; z, w)$ has nonpositive exponents in both $z$ and $w$ and at least one strictly negative exponent. Define
+\[
+D_{j, p, q'}(k) \;:=\; \int \sum_{\ell=0}^{p+q'} \binom{k}{\ell} [z^{-p} w^{-q'}]\, V_0^\ell\, d\rho_j(\bv).
+\]
+This is a polynomial in $k$ of degree at most $p + q'$ that equals $C^{-k} [z^{k-p} w^{k-q'}] \int P(\bv, \bc)^k\,d\rho_j(\bv)$ for every integer $k \ge 0$ (terms with $\ell > k$ vanish at nonnegative integers, while terms with $\ell > p + q'$ have total exponent deficit exceeding $p + q'$ and cannot contribute to $[z^{-p} w^{-q'}]$). For all $k > \max(p, q')$, $(k-p, k-q') \neq (0, 0)$, so the stationary background drops out and
+\[
+C^{-k} [z^{k-p} w^{k-q'}]\, Q_k \;=\; \sum_{j=1}^K \lambda_j^k D_{j, p, q'}(k).
+\]
+For the difference of two finite mixtures with identical data, this exponential polynomial vanishes for all sufficiently large $k$. Dividing by $\lambda_{\max}^k$ forces the polynomial coefficient of the largest remaining $\lambda_j$ to tend to zero as $k \to \infty$, hence to vanish identically; peeling off each distinct base in descending order proves that every polynomial $D_{j, p, q'}(k)$ is uniquely determined for all $k \ge 0$. For any integer $k \ge 0$ and any bidegree $(l, \kappa) \in [-k, k]^2$, setting $p = k - l \ge 0$ and $q' = k - \kappa \ge 0$ recovers $[z^l w^\kappa]\int P(\bv, \bc)^k\,d\rho_j(\bv)$ by evaluating the uniquely determined polynomial $D_{j,p,q'}(k)$ at $k$---including constant modes $(0,0)$ hidden behind the background. Hence $\int |\bv - \bc|^{2k}\,d\rho_j(\bv)$ is uniquely determined for every $k \ge 0$ and every $\bc$ on the surface~\eqref{eq:twocycle}.
+
+Finally, let $\sigma$ be the signed difference of two candidate compactly supported velocity measures for a single species whose distance moments $H_k(\bc) := \int |\bv - \bc|^{2k}\,d\sigma(\bv)$ vanish on the surface~\eqref{eq:twocycle} for all $k \ge 0$. Because $\be_1 \perp \be_2, \be_3$ and $|d| < 1$, the map $\Phi(x, y, z') = x\be_1 + y\be_2 + z'\be_3$ is a linear isomorphism onto $\R^3$. Putting $A_1(y) = \sqrt{a^2 - y^2}$ and $A_2(z') = \sqrt{b^2 - z'^2}$, every interior pair $(|y| < a, |z'| < b)$ realizes all four values $x = \pm A_1 \pm A_2$ on the surface~\eqref{eq:twocycle}. Consequently,~\eqref{eq:twocycle} contains the entire topological boundary $\partial \Phi(\Omega)$ of the bounded nonempty open region
+\[
+\Omega \;=\; \{(x, y, z') : |y| < a, \quad |z'| < b, \quad |A_1(y) - A_2(z')| < x < A_1(y) + A_2(z')\},
+\]
+as the upper and lower faces pinch to single surface points whenever $|y| = a$ or $|z'| = b$. In Euclidean coordinates on $\R^3$, $\Delta_{\bc}(|\bv - \bc|^{2k}) = 2k(2k+1)|\bv - \bc|^{2k-2}$, so $\Delta_{\bc} H_k = 2k(2k+1) H_{k-1}$ for all $k \ge 1$. Since $H_0$ is constant and vanishes on the nonempty surface, $H_0 \equiv 0$. Inductively, if $H_{k-1} \equiv 0$, then $H_k$ is harmonic on $\R^3$ and vanishes on $\partial\Phi(\Omega)$; the maximum principle implies $H_k \equiv 0$ on the nonempty open set $\Phi(\Omega)$, and since $H_k$ is a polynomial, $H_k \equiv 0$ on all of $\R^3$. Compact support of $\sigma$ justifies term-by-term summation $\int e^{-|\bv-\bc|^2}\,d\sigma(\bv) = \sum_{k=0}^\infty \frac{(-1)^k}{k!} H_k(\bc) = 0$ for all $\bc \in \R^3$. Taking Fourier transforms divides out the nowhere-vanishing Gaussian factor and yields $\sigma = 0$ (for related planar spherical-mean injectivity theory on curves, cf.~\cite{Agranovsky1996}). In the finite-mass case, subtracting the now-known signal from $R(E, \bc)$ determines $B(E)$ on $(0, U]$.
+\end{proof}
+
+\begin{remark}[Design qualifications and annual-only negative control]
+Two constant angular speeds with irrational ratio determine every bivariate trigonometric polynomial from any nonempty open time segment (uniqueness of finite exponential sums); similarly, for a real-analytic Keplerian clock with incommensurate mean and sidereal frequencies, equality on any open time segment extends by real analyticity and density on $\T^2$ under stationary background. By contrast, when $b = 0$ (annual circle of radius $a$ alone), reflection through the orbital plane is an exact velocity ambiguity, and even \emph{mass} is non-identifiable whenever the velocity envelope $V$ has room for both spherical constructions below: for any two distinct scales $\lambda_1, \lambda_2 > 0$, taking scaled velocity $\bY_i = \sqrt{\lambda_i}\bv$ to be the sum of a common compact radial random vector and an independent uniform spherical vector of radius $a\sqrt{\lambda_{3-i}}$ (with equal $\rho$ weights) gives both models the identical rotational-average characteristic function $\phi_{\mathrm{common}}(t)\, j_0(ta\sqrt{\lambda_1})\, j_0(ta\sqrt{\lambda_2})$ for every annual phase, producing identical spectra at all energies and times.
+\end{remark}
+
+\subsection{Periodic Solar-Day Backgrounds and Eccentric Keplerian Orbits}
+\label{sec:kepler}
+
+In terrestrial underground laboratories, environmental backgrounds can modulate with the solar day ($\delta - \alpha$ in a circular prograde orbit), annual season ($\alpha$), or sidereal day ($\delta$). Moreover, Earth's orbit is an ellipse of eccentricity $e \approx 0.0167$. By Hamilton's hodograph theorem, the velocity vector of a two-body Kepler orbit as a function of true anomaly $f$ is proportional to $(-\sin f, e + \cos f)$ in the orbital plane---an \emph{exact displaced circle}---so absorbing the constant eccentricity offset into $\bv$ and rotating phase origins (so that the orbital angle $\alpha$ in the intersection-of-planes basis equals true anomaly $f$ plus a constant phase accounting for the argument of periapsis and velocity quarter-turn, absorbing the corresponding constant into the clock argument and daily phase origin) preserves the exact two-cycle velocity locus~\eqref{eq:twocycle}. However, a background periodic in \emph{mean solar time} depends on $\delta - M(\alpha)$, where the mean anomaly $M$ satisfies $M(\alpha + 2\pi) = M(\alpha) + 2\pi$ and $M'(\alpha) = (1 - e^2)^{3/2} / (1 + e\cos(\alpha - \alpha_0))^2 \neq \text{const}$ for $e > 0$; in true-anomaly Fourier coordinates, a nonconstant mean-solar-day harmonic generates infinitely many annual Fourier terms. The next theorem proves that non-constancy of $M'$ actually \emph{enables} exact removal of all three periodic nuisances on \emph{both} mixed channels with uniformly bounded operator norm for each fixed non-affine clock $M$.
+
+\needspace{5\baselineskip}
+\begin{theorem}[Additive Periodic Backgrounds and Nonuniform Orbital Clocks]
+\label{thm:kepler}
+Assume the zero-threshold hypotheses and velocity locus~\eqref{eq:twocycle} of Theorem~\ref{thm:ident} on the full phase torus $\T^2$ (with known equivalent phase density allowing transformation to normalized Lebesgue measure in $(\alpha, \delta)$), and let the divided background $B(E, \alpha, \delta)$ be an arbitrary sum of integrable energy-dependent functions of $\alpha$ alone (annual), $\delta$ alone (sidereal), and $\delta - M(\alpha)$ alone (mean solar), plus a stationary term, where $M : \R \to \R$ is a known smooth degree-one lift with $M'(\alpha) > 0$. Then all signal identification conclusions of Theorem~\ref{thm:ident} hold (for finite mixtures, the total additive background $B(E, \alpha, \delta)$ is also determined on $(0, U] \times \T^2$, though constant terms can be reassigned among its summands):
+\begin{enumerate}
+\item if $M$ is affine ($e = 0$, circular orbit), the anti-solar sum-frequency channel ($w = e^{i\delta}$, $C_- = ab(1 - d)/2$) isolates the signal cleanly;
+\item if $M$ is non-affine (e.g., any Keplerian orbit with $0 < e < 1$), \emph{both} mixed channels ($C_+$ and $C_-$) are exactly recoverable via a bounded linear coefficient functional derived from an orthogonal residual (an oblique projection onto the polynomial signal along the known nuisance), whose $L^2$ operator norm remains uniformly $O_M(1)$ along every fixed-deficit sequence $\kappa = k - q'$ for each fixed non-affine clock $M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Project $Q_k(\alpha, \delta)$ onto a positive sidereal Fourier mode $\kappa \ge 1$ by integrating against $e^{-i\kappa\delta}$. Stationary and annual-only backgrounds integrate to zero, sidereal-only backgrounds produce an $\alpha$-independent constant $c_\kappa$, and any periodic function of $\delta - M(\alpha)$ contributes a scalar multiple $d_\kappa g_\kappa(\alpha)$ where $g_\kappa(\alpha) := e^{-i\kappa M(\alpha)}$. Thus the projected signal takes the form
+\[
+Y(\alpha) \;=\; P_{k,\kappa}(\alpha) + c_\kappa + d_\kappa g_\kappa(\alpha), \qquad \deg P_{k,\kappa} \le k.
+\]
+If $M$ is affine ($M(\alpha) = \alpha + \phi_0$), then $g_\kappa$ has pure frequency $-\kappa$, so taking $\kappa = k - q' > 0$ and $l = k - p > 0$ (the sum-frequency channel $w = e^{i\delta}$) for $k > \max(p, q')$ gives $l \neq 0$ and $l \neq -\kappa$, annihilating both $c_\kappa$ and $d_\kappa g_\kappa$ identically.
+
+Now suppose $M$ is non-affine. Let $\Pi_k$ denote $L^2$-orthogonal projection onto annual Fourier harmonics $|l| \le k$, set $r := (I - \Pi_k) g_\kappa$, and use the inner product $\langle u, v \rangle = \frac{1}{2\pi}\int_0^{2\pi} \overline{u(\alpha)} v(\alpha)\,d\alpha$. Then $r \neq 0$: if $g_\kappa$ were a finite Laurent polynomial of constant modulus $1$, the product of its highest and lowest nonzero terms would create a nonzero extreme harmonic in $|g_\kappa|^2 \equiv 1$, forcing $g_\kappa$ to be a single monomial and hence $M'$ to be constant, a contradiction. For any $0 < |l| \le k$, define the bounded linear coefficient functional
+\begin{equation}
+L_{k,\kappa,l}(Y) \;:=\; \widehat{Y}(l) - \widehat{g}_\kappa(l)\frac{\langle r, Y \rangle}{\|r\|_2^2}.
+\label{eq:kepler_proj}
+\end{equation}
+Because $r \perp \ran(\Pi_k)$ and $\deg P_{k,\kappa} \le k$, we have $\langle r, P_{k,\kappa} + c_\kappa \rangle = 0$ and $\langle r, g_\kappa \rangle = \|r\|_2^2$, while $l \neq 0$ kills $c_\kappa$. Hence $L_{k,\kappa,l}(Y) = \widehat{P}_{k,\kappa}(l)$ identically, recovering both positive and negative annual modes $l$ (and negative sidereal modes $\kappa$ by conjugation) for every required deficit.
+
+To bound the $L^2$ operator norm $\|L_{k,\kappa,l}\|_2 = \big(1 + |\widehat{g}_\kappa(l)|^2 / \|r\|_2^2\big)^{1/2}$ uniformly at high order for each fixed non-affine clock $M$, define $A := \frac{1}{2\pi}\int_0^{2\pi} (M')^2\,d\alpha > 1$ (strictly greater than $1$ by Cauchy--Schwarz since $\frac{1}{2\pi}\int_0^{2\pi} M'\,d\alpha = 1$ and $M'$ is nonconstant) and $D_M := \frac{1}{2\pi}\int_0^{2\pi} [(M')^4 + (M'')^2]\,d\alpha < \infty$. Differentiating $g_\kappa = e^{-i\kappa M}$ twice gives $|g_\kappa'|^2 = \kappa^2 (M')^2$ and $|g_\kappa''|^2 = \kappa^4(M')^4 + \kappa^2(M'')^2$ (real and imaginary parts separate cleanly in $g_\kappa''/g_\kappa = -\kappa^2(M')^2 - i\kappa M''$). By Parseval's identity, the probability distribution $p_j := |\widehat{g}_\kappa(j)|^2$ on $\Z$ obeys
+\[
+\sum_{j \in \Z} p_j (j/\kappa)^2 \;=\; A, \qquad \sum_{j \in \Z} p_j (j/\kappa)^4 \;=\; \frac{1}{2\pi}\int_0^{2\pi} \left[(M')^4 + \frac{(M'')^2}{\kappa^2}\right] d\alpha \;\le\; D_M.
+\]
+The contribution of $|j| \le k$ to the first sum is at most $(k/\kappa)^2$. Applying Cauchy--Schwarz to the tail $|j| > k$ yields
+\[
+\left[A - (k/\kappa)^2\right]_+ \;\le\; \sum_{|j| > k} p_j (j/\kappa)^2 \;\le\; \left(\sum_{|j| > k} p_j\right)^{1/2}\left(\sum_{|j| > k} p_j (j/\kappa)^4\right)^{1/2} \;\le\; \|r\|_2 \sqrt{D_M},
+\]
+so $\|r\|_2 \ge [A - (k/\kappa)^2]_+ / \sqrt{D_M}$. Along any fixed-deficit sequence $\kappa = k - q'$, $(k/\kappa)^2 \to 1 < A$, so $\|r\|_2 \ge (A - 1)/(2\sqrt{D_M})$ for all sufficiently large $k$, proving $\|L_{k,\kappa,l}\|_2 = O_M(1)$.
+\end{proof}
+
+\begin{remark}[Small-eccentricity behavior of the Keplerian projection]
+For a Keplerian clock as $e \to 0$ (verified numerically in Section~\ref{sec:numerics}), the $O_M(1)$ operator-norm constant on the difference channel---and on some nonzero-deficit sum modes such as $(k, \kappa, l) = (3, 1, 1)$---grows as $e \to 0$, whereas on the fixed diagonal top sum modes $l = \kappa = k$ the projected norm approaches $1$ and at $e = 0$ the raw unprojected sum channel of Theorem~\ref{thm:kepler}(1) is already exact.
+\end{remark}
+
+\subsection{Real Algebraic-Surface Dichotomy and Exact Order-\texorpdfstring{$\mathbf{2D}$}{2D} / Order-\texorpdfstring{$\mathbf{8}$}{8} Local Annihilators}
+\label{sec:algebraic}
+
+Theorem~\ref{thm:ident} identifies arbitrary continuous \emph{mass marginals} on two velocity cycles, but separates conditional three-dimensional velocities only for \emph{finite} mass mixtures. The next theorem characterizes precisely when an unrestricted continuous joint measure $\rho(\lambda, \bv)$ is identifiable, constructs an explicit order-$2D$ differential annihilator for every vanishing polynomial of degree $D$, and proves that $N_{\min} = 8$ is the exact minimal order of any common local linear annihilator on the two-cycle surface.
+
+\needspace{5\baselineskip}
+\begin{theorem}[Algebraic-Surface Dichotomy and Optimal Local Differential Order]
+\label{thm:algebraic}
+In the full-energy ($T = 0$) single-target model with stationary background and arbitrary compactly supported joint measures $\rho$ on $I \times \{|\bv| \le V\}$ ($0 < \lambda_- < \lambda_+$, $V > 0$), the forward map is injective on $\rho$ \emph{if and only if} the observed laboratory velocity set $S \subset \R^3$ is contained in no proper real algebraic surface (i.e., no nonzero real polynomial $G(\bc)$ vanishes identically on $S$). Specifically:
+\begin{enumerate}
+\item \emph{(Constructive order-$2D$ annihilator.)} Whenever a nonzero real polynomial $G(\bc)$ of total degree $D \ge 1$ vanishes on $S$, on any nonempty open box $B \subset (\lambda_-, \lambda_+) \times \{|\bv| < V\}$ there exists an explicit nonzero linear partial differential operator $L_G$ of total order $2D$ (with smooth polynomial coefficients depending only on $(\lambda, \bv)$) annihilating $h(\lambda|\bv-\bc|^2)$ for every $\bc \in S$ and every $h \in C^\infty(\R)$. Its formal adjoint $L_G^*\chi$ ($\chi \in C_c^\infty(B)$) generates an infinite-dimensional space of smooth signed perturbations of integral zero yielding indistinguishable nonnegative pairs around any smooth density strictly positive on their compact support.
+\item \emph{(Sharp minimal order $N_{\min} = 8$ on the two-cycle surface.)} For the full two-cycle velocity surface~\eqref{eq:twocycle} ($a, b > 0$, $|d| < 1$), the vanishing ideal is generated by the quartic ($D = 4$) polynomial $G(\bc) = (x^2 - a^2 - b^2 + y^2 + z'^2)^2 - 4(a^2 - y^2)(b^2 - z'^2)$ in the oblique basis $\bc = x\be_1 + y\be_2 + z'\be_3$, and the minimal order of any nonzero common local linear differential annihilator with smooth (or continuous) coefficients on any open parameter box $B$ with $\lambda > 0$ is \emph{exactly $8$}.
+\item \emph{(Terrestrial networks vs.\ three velocity cycles.)} Any finite union of ideal two-cycle surfaces~\eqref{eq:twocycle} fails for continuous joint measures, whereas three independent velocity cycles with independent phase coverage (or a polynomial uniqueness set for the full velocity image) whose phase derivatives span $\R^3$ at one point restore global uniqueness.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Sufficiency:} Suppose no nonzero real polynomial vanishes on $S$, and let $\sigma = \rho_1 - \rho_2$ have identical recoil spectra on $S$ up to stationary background. By~\eqref{eq:moment}, for each $k \ge 1$ the polynomial $F_k(\bc) := \int \lambda^k |\bv - \bc|^{2k}\,d\sigma$ is constant on $S$, hence constant everywhere on $\R^3$. Fix any homogeneous harmonic polynomial $Y_l$ on $\R^3$ of degree $l \ge 0$ and any integer $j \ge 0$. For every $k > l + j$, applying $Y_l(\partial_{\bc}) \Delta_{\bc}^{k - l - j}$ kills the constant $F_k$ and evaluates at $\bc = 0$ to
+\[
+(-2)^l \frac{(l+j)!}{j!} \left(\prod_{r = l+j+1}^k 2r(2r+1)\right) \int \lambda^k |\bv|^{2j} Y_l(\bv)\,d\sigma(\lambda, \bv) \;=\; 0.
+\]
+Indeed, $\Delta_{\bc}^{k-l-j} |\bv-\bc|^{2k} = \big(\prod_{r=l+j+1}^k 2r(2r+1)\big) |\bv-\bc|^{2(l+j)}$, and writing $Y_l$ as a symmetric trace-free rank-$l$ tensor kills every contraction pairing two derivatives on the same quadratic factor $|\bv-\bc|^2$, leaving only the $l$-fold unpaired action $(-2)^l \frac{(l+j)!}{j!} |\bv|^{2j} Y_l(\bv)$ at $\bc = 0$. Since the prefactor is nonzero for all $k > l + j$, polynomial density on the positive compact interval $I$ implies $\int f(\lambda) |\bv|^{2j} Y_l(\bv)\,d\sigma = 0$ for every $f \in C(I)$. Because homogeneous harmonic decompositions $|\bv|^{2j} Y_l(\bv)$ span all polynomials on $\R^3$, Stone--Weierstrass density on compact support yields $\sigma = 0$.
+
+\emph{Proof of (1) (Explicit order-$2D$ annihilator):} Suppose a nonzero real polynomial $G(\bc)$ of total degree $D \ge 1$ vanishes on $S$. Write $\bu = \bv - \bc$, $Q(\bu) = |\bu|^2$, and $\phi_{\bc}(\lambda, \bv) = \lambda Q(\bu)$. Holding $\bv$ as a parameter, decompose each homogeneous part of $G(\bv - \bu)$ in $\bu$ orthogonally into powers of $Q$ times homogeneous harmonic polynomials in $\bu$:
+\[
+G(\bv - \bu) \;=\; \sum_{\ell + 2j \le D} Q(\bu)^j H_{\ell j}(\bv; \bu),
+\]
+where each $H_{\ell j}$ is homogeneous harmonic of degree $\ell$ in $\bu$ with polynomial coefficients in $\bv$ (obtained inductively because multiplication by $Q$ is adjoint to $\Delta$ in the inner product where monomials $\bu^\alpha$ are orthogonal with squared norm $\alpha!$). Using falling factorials $(s)_{\underline{m}} := \prod_{i=0}^{m-1} (s - i)$ (empty product $1$), set $p := D - \ell - j$ and define
+\[
+C_D(s) := 4^D (s)_{\underline{D}}\!\left(s + \tfrac{1}{2}\right)_{\underline{D}}, \qquad
+B_{\ell j}(s) := 2^{\ell + 2p} (s)_{\underline{p+\ell}}\!\left(s + \tfrac{1}{2}\right)_{\underline{p}}.
+\]
+Since $p + \ell = D - j \le D$, polynomial division gives the exact polynomial of degree $\ell + 2j$:
+\[
+P_{\ell j}(s) \;:=\; \frac{C_D(s)}{B_{\ell j}(s)} \;=\; 2^{\ell + 2j} (s - D + j)_{\underline{j}}\!\left(s + \tfrac{1}{2} - D + \ell + j\right)_{\underline{\ell+j}}.
+\]
+With the Euler operator $E_\lambda := \lambda \partial_\lambda$, define the differential operator (with the $\bv$-dependent coefficients of $H_{\ell j}$ placed strictly to the left of all derivatives)
+\begin{equation}
+L_G \;:=\; \sum_{\ell + 2j \le D} H_{\ell j}(\bv; \partial_{\bv})\, \Delta_{\bv}^{D - \ell - j}\, P_{\ell j}(E_\lambda).
+\label{eq:annihilator}
+\end{equation}
+Every nonzero summand has total order $\ell + 2(D - \ell - j) + (\ell + 2j) = 2D$, and the unique summand with $2D$ derivatives purely in $\bv$ is $G(\bv)\Delta_{\bv}^D$ from $\ell = j = 0$; hence $L_G$ has order exactly $2D$ on any nonempty open box $B$. For integers $s \ge D$, the three-dimensional identities $\Delta Q^t = 4t(t + \tfrac{1}{2}) Q^{t-1}$ and $H_{\ell j}(\bv; \partial_{\bu}) Q^t = 2^\ell (t)_{\underline{\ell}} Q^{t-\ell} H_{\ell j}(\bv; \bu)$ together with $E_\lambda \phi_{\bc}^s = s \phi_{\bc}^s$ yield
+\begin{equation}
+L_G \phi_{\bc}^s \;=\; \sum_{\ell + 2j \le D} B_{\ell j}(s) P_{\ell j}(s)\, \lambda^s Q(\bu)^{s - D + j} H_{\ell j}(\bv; \bu) \;=\; C_D(s)\, \lambda^s Q(\bu)^{s - D} G(\bc).
+\label{eq:annihilator_action}
+\end{equation}
+For $0 \le s < D$, every summand vanishes individually without introducing negative powers at $\bu = 0$: if $s < p$, $\Delta_{\bv}^p$ kills $Q^s$; if $p \le s < p + \ell$, $H_{\ell j}(\bv; \partial_{\bv})$ kills $Q^{s-p}$; and if $D - j = p + \ell \le s < D$, the factor $(s - D + j)_{\underline{j}}$ in $P_{\ell j}(s)$ vanishes. Replacing any $h \in C^\infty(\R)$ at any point $(\lambda, \bv)$ by its degree-$2D$ Taylor polynomial about $\phi_{\bc}(\lambda, \bv)$ shows by the chain rule that
+\[
+L_G\bigl[h(\phi_{\bc})\bigr] \;=\; 4^D \lambda^D G(\bc) \Bigl[\partial_x^D \bigl(E_x + \tfrac{1}{2}\bigr)_{\underline{D}} h\Bigr](\phi_{\bc}) \qquad (E_x = x\partial_x),
+\]
+which vanishes identically for every $\bc \in S$ and every $h \in C^\infty(\R)$ (including at $\bu = 0$). By integration by parts, $\int h(\phi_{\bc})\, (L_G^* \chi)\,d\lambda\,d\bv = 0$ for every $\chi \in C_c^\infty(B)$. Inside a compact subset $K_0 \subset B$ where $G(\bv) \neq 0$, choosing test functions $\chi$ supported on arbitrarily many disjoint balls with prescribed pure $\partial_{v_1}^{2D}$ jet at their centers and all other jets through order $2D$ zero yields an infinite-dimensional space of nonzero smooth signed perturbations $\delta\rho = L_G^*\chi$ of integral zero ($h = 1$). Adding $\pm \epsilon L_G^*\chi$ to a smooth nonnegative density strictly positive on $K_0$ produces physically nonnegative pairs with identical pushforward measures of $\phi_{\bc}$ (since smooth tests determine finite measures on their common compact interval), hence identical Borel recoil spectra $R(E, \bc)$ for every $E > 0$ and $\bc \in S$ without adjusting $B(E)$.
+
+\emph{Proof of (2) and (3) (Exact minimal order $N_{\min} = 8$ via Kelvin inversion):} In the oblique basis $\bc = x\be_1 + y\be_2 + z'\be_3$, every point of~\eqref{eq:twocycle} satisfies the monic quartic $G(\bc) = (x^2 - a^2 - b^2 + y^2 + z'^2)^2 - 4(a^2 - y^2)(b^2 - z'^2) = 0$. The vanishing ideal of the surface~\eqref{eq:twocycle} is generated by $G$: dividing any polynomial vanishing on~\eqref{eq:twocycle} by the monic quartic $G$ in $x$ leaves a remainder of degree at most $3$ in $x$, which must vanish at all four distinct roots $x = \pm\sqrt{a^2 - y^2} \pm \sqrt{b^2 - z'^2}$ across the nonempty open set $\{|y| < a, |z'| < b, a^2 - y^2 \neq b^2 - z'^2\}$ and therefore vanishes identically (requiring no irreducibility assumption on $G$).
+
+Now let $L$ be any nonzero local linear differential operator of order $N$ with smooth (or continuous) coefficients annihilating $h(\phi_{\bc})$ for all $\bc$ on~\eqref{eq:twocycle} and all $h \in C^\infty(\R)$. On an open subset of $B$ where its homogeneous principal symbol $\sigma(\tau, \boldsymbol{\xi})$ (without factors of $i$) is nonzero, pick a point $(\lambda, \bv)$ with $G(\bv) \neq 0$. Because a smooth scalar test $h$ can prescribe $h^{(N)}(\phi_{\bc})$ independently of lower derivatives, the coefficient of $h^{(N)}$ in $L[h(\phi_{\bc})]$ vanishes for every $\bc$ on~\eqref{eq:twocycle}:
+\[
+\sigma\bigl(Q(\bu),\, 2\lambda \bu\bigr) \;=\; 0, \qquad \bu = \bv - \bc.
+\]
+By the ideal generation proved above, $G(\bv - \bu)$ divides $\sigma(Q(\bu), 2\lambda\bu)$ as a polynomial in $\bu$. Define the nonzero polynomial $P(\bw) := \sigma(1, 2\lambda\bw)$ of degree at most $N$ (using homogeneity of $\sigma$ and $\lambda > 0$). In the localized polynomial ring $\R[\bw][Q^{-1}]$, the Kelvin inversion $\bu = \bw / Q(\bw)$ is an involution ($Q(\bw/Q(\bw)) = Q(\bw)^{-1}$) sending $\sigma(Q(\bu), 2\lambda\bu)$ to $Q(\bw)^{-N} P(\bw)$. Hence
+\[
+\widetilde{G}_{\bv}(\bw) \;:=\; Q(\bw)^4 G\bigl(\bv - \bw/Q(\bw)\bigr)
+\]
+divides $P(\bw)$ in $\R[\bw][Q^{-1}]$. The polynomial $\widetilde{G}_{\bv}(\bw)$ has exact degree $8$ (its unique degree-$8$ term is $G(\bv) Q(\bw)^4$, with $G(\bv) \neq 0$), and it is coprime to $Q$: modulo $Q$, only the homogeneous quartic top part $G_4(-\bw)$ survives, and in the oblique basis where $Q = x^2 + y^2 + z'^2 + 2d y z'$,
+\[
+G_4(-\bw) \;=\; (x^2 + y^2 + z'^2)^2 - 4 y^2 z'^2 \;=\; (Q - 2 d y z')^2 - 4 y^2 z'^2 \;\equiv\; 4(d^2 - 1) y^2 z'^2 \pmod{Q}.
+\]
+Because $|d| < 1$, $4(d^2 - 1) \neq 0$, and the positive-definite rank-$3$ quadratic $Q$ is irreducible over $\R$ and cannot divide $y^2 z'^2$. Clearing denominators in the localized divisibility gives $\widetilde{G}_{\bv} \mid Q^s P$ for some integer $s \ge 0$, and coprimality in $\R[\bw]$ implies $\widetilde{G}_{\bv} \mid P$, whence $N \ge \deg P \ge 8$. Taking $D = 4$ in~\eqref{eq:annihilator} attains equality, proving $N_{\min} = 8$ (note that the same Kelvin-inversion proof gives $N_{\min} = 2D$ whenever the vanishing ideal is principal with a degree-$D$ generator whose top homogeneous part is coprime to $Q$, though not for surfaces such as a sphere whose top form is divisible by $Q$).
+
+Finally, the product of the quartic polynomials vanishes on any finite union of surfaces~\eqref{eq:twocycle}, whereas three independent velocity cycles with independent phase coverage whose phase Jacobian has rank $3$ at a point map onto a nonempty open set in $\R^3$ by the inverse function theorem, on which no nonzero real polynomial can vanish.
+\end{proof}
+
+\subsection{Exact Fixed-Marginal Fiber Classification and Universal Background Identification}
+\label{sec:fiber}
+
+The contrast between Theorem~\ref{thm:ident} (finite mass support) and Theorem~\ref{thm:algebraic} (continuous densities) is governed by an exact measure-theoretic threshold on the mass marginal $M$ itself---proved elementarily via bounded-variation primitives without distribution theory---which simultaneously establishes universal total-background recovery for arbitrary compact mixtures.
+
+\needspace{5\baselineskip}
+\begin{proposition}[Fixed-Marginal Fiber Dichotomy and Universal Background Recovery]
+\label{prop:fiber}
+Under the full-energy ($T = 0$) two-cycle model and either background design of Theorems~\ref{thm:ident}--\ref{thm:kepler}:
+\begin{enumerate}
+\item For \emph{every} compact joint measure $\rho$ on $I \times \{|\bv| \le V\}$ ($0 < \lambda_- < \lambda_+$, $V > 0$), the data uniquely determine both the mass marginal $M$ and the total background spectrum $B$ on the observed window $(0, U]$ (on $(0, U] \times \T^2$ in Theorem~\ref{thm:kepler}, though constant terms can be reassigned among additive summands).
+\item Fix any finite positive Borel measure $M$ on $I$. The forward map is injective on the fiber of all joint measures $\rho$ on $I \times \{|\bv| \le V\}$ having $\lambda$-marginal $M$ \emph{if and only if} there is \emph{no} nonempty open interval $J \subset (\lambda_-, \lambda_+)$ and $\epsilon > 0$ such that
+\begin{equation}
+M \;\ge\; \epsilon\, \mathbf{1}_J\, d\lambda
+\label{eq:lebesgue_dom}
+\end{equation}
+(measure domination; failure of~\eqref{eq:lebesgue_dom} means the Radon--Nikodym density of the absolutely continuous part of $M$ has essential infimum zero on every nonempty open subinterval $J$). In particular, injectivity holds for every countable atomic mass marginal (including dense atoms), every purely singular continuous mass marginal, and every absolutely continuous marginal supported on a closed nowhere-dense set of positive Lebesgue measure.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\rho_1, \rho_2$ have equal observations with signed difference $\sigma = \rho_1 - \rho_2$. By~\eqref{eq:top_harmonic} both share the same mass marginal $M$, so $|\sigma|(A \times \R^3) \le 2 M(A)$ for every Borel $A \subset I$. With $P = C z w (1 + V_0)$ as in Theorem~\ref{thm:ident}, fix nonnegative integer deficits $p, q'$ with $s := p + q'$ and define finite complex Borel measures on $I$ via weighted pushforwards:
+\[
+d\mu_\ell^{p, q'}(\lambda) \;:=\; \frac{\lambda^\ell}{\ell!} \int_{\bv} [z^{-p} w^{-q'}]\, V_0(\bv; z, w)^\ell\, d\sigma(\lambda, \bv), \qquad 0 \le \ell \le s.
+\]
+By compact support, $|\mu_\ell^{p, q'}| \le C_{\ell, p, q'} M$ as measures on $I$. Define the continuous linear functional $\mathcal{D}_{p,q'}(f) := \sum_{\ell=0}^s \int_I f^{(\ell)}\, d\mu_\ell^{p, q'}$ on $C^s(I)$. For every integer $k \ge 0$, the binomial expansion of $P^k = C^k z^k w^k (1 + V_0)^k$ gives the exact identity
+\begin{equation}
+\mathcal{D}_{p,q'}(\lambda^k) \;=\; C^{-k} [z^{k-p} w^{k-q'}] \int (\lambda P(\bv, \bc))^k\, d\sigma(\lambda, \bv)
+\label{eq:functional_id}
+\end{equation}
+(including $k < \ell$, where $\frac{d^\ell}{d\lambda^\ell}\lambda^k = 0$). For all sufficiently large $k$, the right-hand side vanishes by the stationary background argument of Theorem~\ref{thm:ident} or the fixed-deficit functional~\eqref{eq:kepler_proj} of Theorem~\ref{thm:kepler}. Since polynomials divisible by $\lambda^{k_0}$ are dense in $C^s(I)$ (approximate $(f/\lambda^{k_0})^{(s)}$ uniformly by polynomials on $I \subset (0, \infty)$, integrate $s$ times matching initial derivatives, and multiply by $\lambda^{k_0}$), $\mathcal{D}_{p, q'} \equiv 0$ on $C^s(I)$. Evaluating~\eqref{eq:functional_id} at every $k \ge 0$ and varying $(p, q')$ forces $\int (\lambda P(\bv, \bc))^k\, d\sigma = 0$ for every $k \ge 0$ and every $\bc$ on~\eqref{eq:twocycle}, including constant modes. Hence the compactly supported signed endpoint pushforward $(\lambda P(\cdot, \bc))_\# \sigma$ vanishes identically for every $\bc$ on~\eqref{eq:twocycle}; integrating against the bounded Borel kernel $K(E, \cdot)$ gives identical signals for every $E > 0$ and therefore identical total backgrounds, proving~(1).
+
+Now assume~\eqref{eq:lebesgue_dom} fails, and fix $(p, q')$ (suppressing superscripts). Suppose for contradiction that some $\mu_\ell \neq 0$, and let $r \le s$ be the largest index with $\mu_r \neq 0$. If $r = 0$, $\mathcal{D} \equiv 0$ gives $\mu_0 = 0$, a contradiction. For $r \ge 1$, take any smooth test $g \in C^\infty(I)$ and let $f$ be its $r$-fold primitive anchored at $\lambda_-$ with $f(\lambda_-) = \dots = f^{(r-1)}(\lambda_-) = 0$. Substituting $f$ into $\mathcal{D}(f) = 0$ and applying Fubini's theorem yields
+\begin{equation}
+\int_I g\, d\mu_r \;=\; \int_I g(t) H(t)\, dt, \qquad
+H(t) \;:=\; -\sum_{\ell=0}^{r-1} \int_{[t, \lambda_+]} \frac{(x - t)^{r - \ell - 1}}{(r - \ell - 1)!}\, d\mu_\ell(x).
+\label{eq:bv_primitive}
+\end{equation}
+The $\ell = r - 1$ summand is the tail function of a finite complex measure and hence has bounded variation on $I$, while every $\ell \le r - 2$ summand is Lipschitz; thus $H$ is continuous outside at most countably many points. Since $\mu_r \neq 0$, $H$ is nonzero on a set of positive Lebesgue measure, so there exists an interior continuity point of $H$ where $H \neq 0$, hence a nonempty open subinterval $J \subset (\lambda_-, \lambda_+)$ on which $|H(t)| \ge \delta_1 > 0$. By~\eqref{eq:bv_primitive}, $|\mu_r| = |H|\,dt \ge \delta_1 \mathbf{1}_J\,dt$, and since $|\mu_r| \le C_r M$, this yields~\eqref{eq:lebesgue_dom}, a contradiction. Therefore $\mu_\ell^{p, q'} = 0$ for all $p, q', \ell$. Applying the binomial identity of~\eqref{eq:functional_id} with an arbitrary test $a_0 \in C(I)$ (inserting $a_0(\lambda)\lambda^{-k}$ inside each integral) yields $\int a_0(\lambda)|\bv - \bc|^{2k}\, d\sigma(\lambda, \bv) = 0$ for all $k \ge 0$ and every $\bc$ on~\eqref{eq:twocycle}. Applying the harmonic-boundary and Gaussian inversion argument of Theorem~\ref{thm:ident} to the $a_0$-weighted velocity projection of $\sigma$ forces $\int a_0(\lambda) b_0(\bv)\, d\sigma = 0$ for all $a_0 \in C(I)$ and $b_0 \in C(\{|\bv| \le V\})$, whence $\sigma = 0$.
+
+Conversely, suppose~\eqref{eq:lebesgue_dom} holds on an open subinterval $J \subset (\lambda_-, \lambda_+)$. Pick an open velocity box $U_v \subset \{|\bv| < V\}$. Theorem~\ref{thm:algebraic}(1)--(2) (using the explicit order-$8$ annihilator $L_G^*$) supplies a nonzero smooth compactly supported signed density $\tau(\lambda, \bv)$ inside $J \times U_v$ with zero endpoint pushforward at every $\bc$ on~\eqref{eq:twocycle}; its $\lambda$-marginal vanishes by~\eqref{eq:top_harmonic} and polynomial density on $I$. Let $\rho_0 := M \otimes \pi(\bv)\,d\bv$, where $\pi$ is a smooth probability density supported in $\{|\bv| \le V\}$ and bounded strictly below on $U_v$. By~\eqref{eq:lebesgue_dom}, $\rho_0$ dominates a positive multiple of four-dimensional Lebesgue measure on $\supp(\tau)$, so $\rho_0 \pm t\tau\,d\lambda\,d\bv$ are distinct nonnegative joint measures with the same marginal $M$ and identical spectra (with the same background) for all sufficiently small $t > 0$.
+\end{proof}
+
+\begin{remark}
+Under an always-visible positive threshold $T > 0$ as in Theorem~\ref{thm:threshold}(1), the adjusted functional $\mathcal{D}_{p,q'}(\lambda^k) - (T/C)\mathcal{D}_{p-1,q'-1}(\lambda^{k-1})$ yields the exact same induction on $\min(p, q')$, preserving universal total-background recovery on $[T, U]$ and fiber injectivity whenever~\eqref{eq:lebesgue_dom} fails; the non-injectivity converse likewise persists whenever the always-visible fiber at $M$ is nonempty and $J$ admits an open product box of permitted always-visible velocities, by replacing the conditional velocity distribution only over $J$.
+\end{remark}
+
+\subsection{Positive Recoil-Energy Thresholds}
+\label{sec:threshold}
+
+Real detectors operate above a positive energy threshold $T > 0$. We establish two separate sufficient positive-threshold regimes---an always-visible theorem and an unrestricted crossing theorem---contrasted with an explicit hidden-origin barrier (leaving an open intermediate range).
+
+\needspace{5\baselineskip}
+\begin{theorem}[Positive Energy Thresholds: Always-Visible Kernel and Chebyshev Crossing Recovery]
+\label{thm:threshold}
+Let $0 < T < U$ be the observed recoil-energy window under motion~\eqref{eq:twocycle}.
+\begin{enumerate}
+\item \emph{(Always-visible class.)} If every admissible $(\lambda, \bv)$ satisfies $q = \lambda|\bv - \bc|^2 \ge T$ across all observed phases, then all signal identification conclusions of Theorems~\ref{thm:ident} and~\ref{thm:kepler} persist identically (and in the finite-mass case the background is determined on the observed window $[T, U]$).
+\item \emph{(Unrestricted threshold crossings.)} Without any visibility assumption---allowing arbitrary components to cross or sit permanently below $T$---full-torus data still uniquely identify the restriction of the mass marginal $M$ to $\{\lambda > T/(4C)\}$ (for arbitrary compact mixtures, continuous or discrete), and for finite mixtures uniquely identify every species mass and complete three-dimensional velocity measure $\rho_j$ with $\lambda_j > T/(4C)$, where $C$ is the modulus of any accessible mixed coefficient from Theorems~\ref{thm:ident}--\ref{thm:kepler}.
+\item \emph{(Hidden-origin barrier.)} Conversely, if $T > \lambda(a + b)^2$ and a neighborhood of $\bv = 0$ is admissible, then an open ball of velocities produces identically zero signal at all phases (and at equality $T = \lambda(a+b)^2$, an atom at $\bv = 0$ also produces zero observed energy measure).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), define $W_k(E) := E^{k-1/2}(E - T)$ for $k \ge 1$ and integrate $R(E, \bc)$ over $[T, U]$ against $w_k(E) = W_k'(E) = (k + \tfrac{1}{2}) E^{k-1/2} - T(k - \tfrac{1}{2}) E^{k-3/2}$. Because $W_k(T) = 0$ identically and $K(E, 0) = 0$, each component contributes
+\[
+\int_T^U w_k(E) K(E, q)\,dE \;=\; q^{k-1}(q - T)_+ \quad (q > 0), \qquad \text{and } 0 \text{ at } q = 0.
+\]
+When $q \ge T$ everywhere on the support, this equals $\lambda^k P^k - T \lambda^{k-1} P^{k-1}$ with zero non-polynomial boundary term. The lower-degree term $-T \lambda^{k-1} P^{k-1}$ has bidegree at most $(k-1, k-1)$, leaving the top mixed harmonic~\eqref{eq:top_harmonic} unchanged for all $k \ge 1$. For any deficit pair $(p, q')$, the normalized coefficient becomes $\sum_j \lambda_j^k \big[D_{j, p, q'}(k) - \frac{T}{C\lambda_j} D_{j, p-1, q'-1}(k-1)\big]$ (with negative deficits set to zero). Separating distinct bases $\lambda_j$ and inducting on $\min(p, q')$ recovers every $D_{j,p,q'}$ and hence every $\rho_j$ exactly (including under periodic nuisances via Theorem~\ref{thm:kepler}), after which subtracting the signal determines the background on $[T, U]$.
+
+For~(2), let $\mathcal{T}_k$ denote the degree-$k$ Chebyshev polynomial of the first kind and set
+\[
+R_k(x) \;:=\; 2(T/4)^k \left[\mathcal{T}_k\!\left(\frac{2x}{T} - 1\right) - 1\right], \qquad k \ge 1.
+\]
+Then $R_k$ is monic of degree $k$, vanishes at $x = T$, and obeys $|R_k(x)| \le 4(T/4)^k$ for all $x \in [0, T]$. Integrating $R(E, \bc)$ on $[T, U]$ against $\frac{d}{dE}[\sqrt{E}\, R_k(E)]$ gives exactly $R_k(q)\mathbf{1}\{q \ge T\}$ per unit $\rho$ (including $q = 0$). Replacing this truncated integral by the full polynomial integral $\int R_k(\lambda P)\,d\rho$ incurs a discrepancy bounded uniformly in $(\alpha, \delta)$ by $4(T/4)^k$ per unit $\rho$ mass (hence $4(T/4)^k \rho(I \times \R^3)$ total)---even for matter permanently below threshold. Applying the Theorem~\ref{thm:kepler} nuisance functional along any fixed deficit sequence amplifies this sup-norm error by at most a $k$-independent constant.
+
+For two arbitrary compact mixtures with equal observed data and signed mass-marginal difference $\sigma_M$, extracting the top mixed harmonic and dividing by $C^k$ yields $|\int_I \lambda^k\,d\sigma_M(\lambda)| \le C_0 [T/(4C)]^k$ for all sufficiently large $k$ (since all lower-degree terms of $R_k$ vanish at bidegree $(k, k)$). Hence the Laurent series $\sum_{k=0}^\infty \zeta^{-k-1} \int_I \lambda^k\,d\sigma_M$ converges for $|\zeta| > T/(4C)$ to an analytic continuation of the Stieltjes transform $S(\zeta) = \int_I (\zeta - \lambda)^{-1}\,d\sigma_M(\lambda)$ that is real on $(T/(4C), \infty)$. For any $\psi \in C_c^\infty((T/(4C), \infty))$, Fubini's theorem and the Poisson approximate identity give $\int \psi\,d\sigma_M = -\frac{1}{\pi}\lim_{\epsilon \downarrow 0} \int \psi(\lambda)\operatorname{Im} S(\lambda + i\epsilon)\,d\lambda = 0$, proving $\sigma_M|_{(T/(4C), \infty)} = 0$.
+
+For finite mixtures, write the signed difference over the union of both mass supports. Because every root of $\mathcal{T}_k(y) - 1$ lies in $[-1, 1]$ (by $\mathcal{T}_k(\cos\theta) = \cos(k\theta)$), all roots of $R_k$ lie in $[0, T]$, so Vieta's formulas bound the magnitude of the degree-$(k-\ell)$ coefficient of $R_k$ by $\binom{k}{\ell} T^\ell$. At fixed deficits $(p, q')$, $\ell = 0$ supplies the leading monomial $\lambda_j^k D_{j, p, q'}(k)$, while only the lower-degree terms $1 \le \ell \le \min(p, q')$ enter, multiplying $D_{j, p-\ell, q'-\ell}(k-\ell)$ by $O(k^\ell)$. Inducting on $\min(p, q')$, all lower-deficit polynomials vanish for $\lambda_j > T/(4C)$, while all terms from $\lambda_j \le T/(4C)$ contribute at most a polynomial in $k$ times $[T/(4C)]^k$ after division by $C^k$. Peeling off the surviving bases $\lambda_j > T/(4C)$ in descending order forces every coefficient polynomial $D_{j, p, q'}$ for $\lambda_j > T/(4C)$ to vanish identically, and Theorem~\ref{thm:ident} finishes the identification of each $\rho_j$. Finally,~(3) follows immediately from $|\bc| \le a + b$: whenever $T > \lambda(a + b)^2$, every $|\bv| < \sqrt{T/\lambda} - (a + b)$ satisfies $q < T$ at all phases, and at $T = \lambda(a+b)^2$ an atom at $\bv = 0$ reaches $q = T$ only on a set of phase measure zero and yields no positive-length energy interval.
+\end{proof}
+
+\section{Harish-Chandra \texorpdfstring{$SO(2N+1)$}{SO(2N+1)} Orbital Measures and Almost-Coincident Physical Halos}
+\label{sec:harish}
+
+While Theorems~\ref{thm:ident}--\ref{thm:threshold} establish exact identifiability on a single target, the mixed coefficient $C$ is proportional to $b$, so estimating the $2K$ moments needed to resolve $K$ species amplifies statistical variance by $b^{-4K}$. Could a full-spectrum likelihood estimator circumvent this $b^{-4K}$ wall? We now prove that it cannot, by constructing explicit pairs of physically nonnegative, compactly supported three-dimensional dark-matter halos whose complete energy--time spectra cancel to order $b^{2K}$.
+
+\subsection{Normalized Spherical-Sinc Determinants as 3D Orbital Laws}
+
+For two lists $X = (X_1, \dots, X_N)$ and $Y = (Y_1, \dots, Y_N)$ of nonnegative numbers, write $V(X) = \prod_{1 \le i < j \le N} (X_j - X_i)$, $j_0(u) = \sin(u)/u$ ($j_0(0) = 1$), and define
+\begin{equation}
+H_N(X, Y; t) \;:=\; \frac{\det\bigl[j_0(t\sqrt{X_i Y_j})\bigr]_{i,j=1}^N}{V(X) V(Y) \prod_{\ell=0}^{N-1} \bigl((-t^2)^\ell / (2\ell+1)!\bigr)},
+\label{eq:HN_def}
+\end{equation}
+interpreting collisions and $t = 0$ by analytic continuation. Expanding $j_0(t\sqrt{X_i Y_j})$ in powers of $-t^2 X_i Y_j$ and applying Cauchy--Binet shows that $H_N$ is an entire function of $(X, Y, t^2)$, separately symmetric in the entries of $X$ and in the entries of $Y$, with $H_N(X, Y; 0) = 1$ and leading quadratic term $-\frac{t^2}{2N(2N+1)}(\sum_{i=1}^N X_i)(\sum_{i=1}^N Y_i)$.
+
+Equip the real skew-symmetric Lie algebra $\mathfrak{so}(2N+1)$ with the invariant inner product $\langle B, D \rangle = -\tfrac{1}{2}\tr(BD)$, and let $B_X \in \mathfrak{so}(2N+1)$ be block-diagonal with $N$ planar $2\times 2$ skew blocks of speeds $\sqrt{X_i}$ and one zero axis. By the compact odd-orthogonal (type $B_N$) Harish-Chandra orbital integral (\cite{McSwiggen2018}, v2 Eq.~4.18), for $O$ drawn from Haar measure on $SO(2N+1)$,
+\begin{equation}
+\E_{O \sim \mathrm{Haar}(SO(2N+1))} \left[\exp\!\left(i t \langle O B_X O^\top, B_Y \rangle\right)\right] \;=\; H_N(X, Y; t).
+\label{eq:harish_chandra}
+\end{equation}
+Indeed, the type-$B_N$ Weyl alternation sum over signed permutations gives $(2i)^N \det[\sin(t\sqrt{X_i Y_j})]$, the positive root products supply $V(X) V(Y) \prod_{i=1}^N \sqrt{X_i Y_i}$, and the normalization $H_N(X, Y; 0) = 1$ fixes the constant independently of trace conventions. Continuity extends~\eqref{eq:harish_chandra} to repeated speeds.
+
+\needspace{5\baselineskip}
+\begin{lemma}[Quaternionic-Pencil 3D Probability Representation and Support Bound]
+\label{lem:pencil}
+Let $m = 2K$ be even and $A_0 > 0, r \ge 0$. For both (a) $N = m$ with $Y = A_0^{[m]} := (A_0, \dots, A_0)$ and (b) $N = m + 1$ with $Y = (A_0^{[m]}, r^2)$, the function $\bk \mapsto H_N(X, Y; |\bk|)$ is the three-dimensional characteristic function of a rotationally invariant, compactly supported probability law of a random vector $\bZ \in \R^3$ satisfying almost surely
+\begin{equation}
+|\bZ| \;\le\; \begin{cases}
+\sqrt{A_0}\sum_{i=1}^m \sqrt{X_i}, & Y = A_0^{[m]}, \\
+\max(\sqrt{A_0}, r)\sum_{i=1}^{m+1} \sqrt{X_i}, & Y = (A_0^{[m]}, r^2).
+\end{cases}
+\label{eq:support_bound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\bk = (k_1, k_2, k_3) \in \R^3$, construct a real-linear skew-symmetric pencil $D(\bk) \in \mathfrak{so}(2N+1)$ as follows. On $K$ mutually orthogonal $\R^4$ summands, define $D(\bk)$ by left multiplication by the pure imaginary quaternion $\sqrt{A_0}(k_1 \mathbf{i} + k_2 \mathbf{j} + k_3 \mathbf{k}_{\mathrm{quat}})$; left multiplication is real-linear, skew-adjoint, and squares to $-A_0|\bk|^2 I_4$, so each $\R^4$ block contributes two speeds $\sqrt{A_0}|\bk|$. For $N = m$, append a single $1\times 1$ zero axis (total dimension $4K + 1 = 2m + 1$). For $N = m + 1$, append instead the $3\times 3$ cross-product block $\bu \mapsto r\,\bk \times \bu$ (total dimension $4K + 3 = 2(m+1) + 1$), which has one speed $r|\bk|$ and one zero axis. In both cases, $D(\bk)$ is conjugate inside $SO(2N+1)$ to $|\bk| B_Y$ (any orthogonal conjugacy of determinant $-1$ is corrected by reversing the sign of the zero axis, which commutes with the block normal form). Defining the compactly supported random vector $\bZ \in \R^3$ by $\bk \cdot \bZ := \langle O B_X O^\top, D(\bk) \rangle$ with $O \sim \mathrm{Haar}(SO(2N+1))$ gives $\E[e^{i\bk\cdot\bZ}] = H_N(X, Y; |\bk|)$ by~\eqref{eq:harish_chandra}, establishing rotational invariance and compactly supported 3D probability positivity (no everywhere-positive Lebesgue density is required). For any unit vector $\hat{\bk}$, decomposing $O B_X O^\top$ into its $N$ orthogonal oriented $2$-planes shows $|\langle O B_X O^\top, D(\hat{\bk}) \rangle| \le \|D(\hat{\bk})\|_{\op} \sum_i \sqrt{X_i}$, proving~\eqref{eq:support_bound}.
+\end{proof}
+
+\subsection{Almost-Coincident Physical Halo Pairs}
+
+Let $X = (\lambda_0, \lambda_1, \dots, \lambda_m)$ be strictly increasing with $m = 2K$ even, and write $X_{\hat i}$ for $X$ with entry $i$ omitted. Expanding $\det[j_0(t\sqrt{X_i Y_j})]_{0\le i,j\le m}$ along its last column $Y_m = r^2$ for distinct $Y_0, \dots, Y_{m-1}$ and taking the confluent limit $Y_0, \dots, Y_{m-1} \to A_0$ gives the exact alternating identity
+\begin{equation}
+\sum_{i=0}^m d_i H_m(X_{\hat i}, A_0^{[m]}; t)\, j_0(t\sqrt{\lambda_i}\,r) \;=\; \frac{(-t^2)^m (r^2 - A_0)^m}{(2m+1)!} H_{m+1}(X, (A_0^{[m]}, r^2); t),
+\label{eq:confluent_id}
+\end{equation}
+where $d_i := \prod_{j \neq i} (\lambda_i - \lambda_j)^{-1}$ (since $\lambda_0 < \lambda_1 < \dots < \lambda_m$, the $m - i$ factors with $j > i$ are negative, giving exact sign $\sgn(d_i) = (-1)^{m-i}$, with $d_0 > 0$ because $m = 2K$ is even). Indeed, the cofactor sign $(-1)^{i+m}$ times $V(X_{\hat i})/V(X) = (-1)^{m-i} d_i$ equals $d_i$, while the last column contributes $\prod_{\ell=0}^{m-1}(r^2 - Y_\ell) \to (r^2 - A_0)^m$ and the final normalization factor $(-t^2)^m / (2m+1)!$.
+
+\needspace{5\baselineskip}
+\begin{theorem}[Nonnegative $K$-Species Mixtures with $O(h b^{2K})$ Full-Spectrum Agreement]
+\label{thm:halo}
+Let $m = 2K$, $0 < b \le b_0$, $A_0 = a^2 + b^2$, $r = |\bc|$, and $X = (\lambda_0, \lambda_1, \dots, \lambda_m)$ with artificial zero entry $\lambda_0 = 0 \notin I$ and physical nodes $\lambda_1 < \dots < \lambda_m$ in $I = [\lambda_-, \lambda_+]$. For any $h > 0$ and any fixed radial compactly supported 3D probability density $\eta \in C^{2m+2}(\R^3)$ (in particular, any $C^\infty$ bump), splitting the physical indices $i = 1, \dots, m$ by the sign of $d_i$ defines two physically nonnegative $K$-component dark-matter models with $\rho$-weights $h|d_i|$ and compactly supported 3D velocity densities, plus a nonnegative stationary background contribution of weight $h d_0$ on the positive side, whose complete time-dependent divided recoil spectra differ for $E > 0$ (and continuously at $E = 0$) by
+\begin{equation}
+D(E, \bc) = \frac{2h(r^2 - A_0)^m}{(2m+1)!}\, \E\!\left[p_\eta^{(2m)}(\sqrt{E} - Z)\right], \qquad
+|D(E, \bc)| \le \frac{2h (2ab)^m \|p_\eta^{(2m)}\|_\infty}{(2m+1)!},
+\label{eq:spectrum_diff}
+\end{equation}
+where $p_\eta(s) = 2\pi \int_{|s|}^\infty u\eta_0(u)\,du$ is the one-coordinate marginal density of $\eta$ and $Z$ is one coordinate of the right-hand orbital vector for $H_{m+1}(X, (A_0^{[m]}, r^2); \cdot)$. Moreover, for every fixed threshold $T \ge 0$ and margin $\delta_0 > 0$, setting $H := m\sqrt{\lambda_+}\sqrt{a^2 + b_0^2}$, $J := \sqrt{\lambda_+}(a + b_0)$, and $L := \sqrt{T} + H + J + \delta_0$, choosing $\eta$ supported in the spherical shell $L < |\bS| < L + \delta_0$ places every active component strictly above threshold ($\sqrt{q} \ge \sqrt{T} + \delta_0$) with compact velocity and energy envelopes
+\begin{equation}
+|\bv| \;\le\; \frac{L + \delta_0 + H}{\sqrt{\lambda_-}}, \qquad \sqrt{q} \;\le\; L + \delta_0 + H + J.
+\label{eq:envelope}
+\end{equation}
+Finally, defining the full-energy signed weighted recoil moments $M_j(\bc) := (j + \tfrac{1}{2})\int_0^U E^{j-1/2} D(E, \bc)\,dE$ for $j \ge 0$, we have $M_j(\bc) = 0$ for all $0 \le j < m$ and $M_m(\bc) = h(r^2 - A_0)^m$ identically; for support strictly above $T > 0$, the threshold-adjusted signed moments $M_j - T M_{j-1}$ ($j \ge 1$) likewise vanish for $1 \le j < m$ and equal $h(r^2 - A_0)^m$ at $j = m$.
+\end{theorem}
+
+\begin{proof}
+For each $i \ge 1$, draw $\bZ_i \sim H_m(X_{\hat i}, A_0^{[m]}; |\cdot|)$ (compactly supported 3D probability law by Lemma~\ref{lem:pencil}) independently of $\bS \sim \eta$, and define the species-$i$ 3D velocity $\bv = (\bZ_i + \bS)/\sqrt{\lambda_i}$. For the artificial zero column $i = 0$ (which has no interpretation as a zero-mass particle), take $\bZ_0 + \bS$ with no shift, contributing a nonnegative stationary energy density absorbed into the background (bounded by $h\lambda_-^{-m} \cdot 2\|p_\eta\|_\infty$). For any smooth isotropic 3D density $f(\mathbf{x}) = f_0(|\mathbf{x}|)$, its one-coordinate marginal $p_f(s) = 2\pi\int_{|s|}^\infty u f_0(u)\,du$ satisfies $R_{\mathrm{unit}}(E) = 4\pi\int_{\sqrt{E}}^\infty u f_0(u)\,du = 2 p_f(\sqrt{E})$ for $E > 0$ (almost everywhere in energy, extending continuously to $E = 0$), and its 1D Fourier transform equals its 3D radial characteristic function. Shifting $\bZ_i + \bS$ by $-\sqrt{\lambda_i}\bc$ and rotationally averaging multiplies the characteristic function by $j_0(t\sqrt{\lambda_i} r)$. Multiplying~\eqref{eq:confluent_id} by $\widehat{p}_\eta(t)$ and inverting the 1D Fourier transform converts $(-t^2)^m \widehat{p}_\eta(t)$ into $p_\eta^{(2m)}$ and proves~\eqref{eq:spectrum_diff}. Since $|r^2 - A_0| = |ab(1+d)\cos(\alpha-\delta) + ab(1-d)\cos(\alpha+\delta)| \le 2ab$, the uniform bound in~\eqref{eq:spectrum_diff} follows immediately. Under the outer-shell choice $L < |\bS| < L + \delta_0$, Lemma~\ref{lem:pencil} gives $|\bZ_i| \le H$ and $|\sqrt{\lambda_i}\bc| \le J$, yielding $\sqrt{q} = |\bZ_i + \bS - \sqrt{\lambda_i}\bc| \ge L - H - J = \sqrt{T} + \delta_0 > \sqrt{T}$ and~\eqref{eq:envelope}. Finally, in any radial compactly supported probability law with $\widehat{p}_\eta(0) = 1$, the coefficient of $(-t^2)^j$ in the one-coordinate characteristic function is the $2j$-th radial moment divided by $(2j+1)!$; because all smoothed columns have no atom at zero residual speed, reading the Taylor series of~\eqref{eq:confluent_id} at $t = 0$ immediately gives $M_j(\bc) = 0$ for $0 \le j < m$ and $M_m(\bc) = h(r^2 - A_0)^m$, and for $j \ge 1$ strictly above $T$, $M_j - T M_{j-1}$ vanishes for $1 \le j < m$ and equals $M_m = h(r^2 - A_0)^m$ at $j = m$.
+\end{proof}
+
+\section{Sharp Matching Minimax Rates for Separated and Merging Dark-Matter Masses}
+\label{sec:minimax}
+
+Consider an inhomogeneous Poisson experiment on $[T, U] \times \T^2$ ($0 \le T < U < \infty$) with intensity $n\, p(\alpha, \delta)\, A(E, \alpha, \delta)\, R(E, \alpha, \delta)$ relative to $dE$ and normalized Haar phase measure, where $n > 0$ is exposure, $p$ is a known probability density on $\T^2$ bounded above and away from zero, $A$ is a known measurable instrumental multiplier bounded above and away from zero, and the unknown nonnegative divided background $B$ belongs to a uniformly bounded class $\mathcal{B}$ (either stationary or the additive periodic class of Theorem~\ref{thm:kepler}) containing an interior positive constant plus all sufficiently small nonnegative stationary $L^\infty$ increments. Fix $a > 0$, $|d| < 1$, $I = [\lambda_-, \lambda_+]$ ($0 < \lambda_- < \lambda_+ < 2m_N$), $K \ge 1$, $0 < b \le b_0 \le 1$, and either $T = 0$ or the always-visible class $q \ge T$. Define two parameter classes of joint measures $\rho$ supported in $I \times \{|\bv| \le V\}$:
+\begin{itemize}
+\item \emph{Separated class $\mathcal{P}_{\mathrm{sep}}(K, \gamma, w_-, w_+)$:} exactly $K$ distinct masses $\lambda_1 < \dots < \lambda_K$ in $I$ with $\lambda_{i+1} - \lambda_i \ge \gamma > 0$ (assuming $I$ admits $K$ interior points separated by strictly more than $\gamma$ when $K > 1$) and individual $\rho$-weights $w_i \in [w_-, w_+]$ ($0 < w_- < w_+$).
+\item \emph{Merging class $\mathcal{P}_{\mathrm{mrg}}(K, s_-, s_+)$:} at most $K$ distinct masses in $I$ with \emph{unknown} total $\rho$-weight $M(I) \in [s_-, s_+]$ ($0 < s_- < s_+$) and no minimum separation $\gamma$.
+\end{itemize}
+
+\subsection{Moment Estimation and Full-Spectrum Relative Entropy}
+
+With $m = 2K$ and $\mu_k = \int_I \lambda^k\,dM$ ($1 \le k \le m$), integrating the empirical Poisson measure (divided by $n p A$) against the bounded energy weight of~\eqref{eq:moment} or Theorem~\ref{thm:threshold}(1) and the bounded Fourier or functional phase weight of Theorems~\ref{thm:ident}--\ref{thm:kepler} divided by $C^k$ (with $C \asymp b$; for fixed $k \le 2K$ and any smooth non-affine orbital clock in Theorem~\ref{thm:kepler}, the orthogonal residual $r = (I - \Pi_k) g_k$ is smooth and hence uniformly bounded in $L^\infty(\T)$, ensuring pointwise boundedness of the Theorem~\ref{thm:kepler} phase weight), and taking real parts, produces unbiased moment estimators $\widehat{\mu}_1, \dots, \widehat{\mu}_m$. Because the energy-integrated divided intensity per unit exposure is uniformly bounded at every phase ($\int K(E, q)\,dE \le \sqrt{q}$), the Poisson variance identity yields $\operatorname{Var}(\widehat{\mu}_k) \le c_k n^{-1} b^{-2k}$, whence
+\begin{equation}
+\E_{\rho, B}\max_{1 \le k \le m} |\widehat{\mu}_k - \mu_k| \;\le\; C_1 n^{-1/2} b^{-m}.
+\label{eq:moment_rate}
+\end{equation}
+Fitting a measurable approximate minimum-distance element of the compact mass-marginal parameter space within strict tolerance $n^{-1/2} b^{-m}$ of the infimal $\ell_\infty$ moment discrepancy (via enumeration of a fixed countable dense subset) yields a fitted marginal $\widehat{M}$ whose expected $\ell_\infty$ moment error relative to the true $M$ is at most $(2C_1 + 1) n^{-1/2} b^{-m}$.
+
+Conversely, for any admissible bounded-weight pair in Theorem~\ref{thm:halo} with common positive baseline, bounded shell derivatives, bounded energy support, divided spectra $r_1, r_2$, and difference $D = r_1 - r_2$, the Poisson Kullback--Leibler divergence (with normalized phase measure $d\alpha\,d\delta$) satisfies
+\begin{equation}
+\KL(\Prob_1 \| \Prob_2) = n \int p A \left[r_1\log(r_1/r_2) - r_1 + r_2\right] dE\,d\alpha\,d\delta
+\le n \int p A \frac{D^2}{r_2} \le C_2 n h^2 b^{2m}.
+\label{eq:kl_bound}
+\end{equation}
+Moreover, on any family of such admissible pairs whose divided spectra $r_1, r_2$ are uniformly bounded above and away from zero, Taylor's formula and Cauchy--Schwarz applied to the exact moment identity $M_m(\bc) = h(r^2 - A_0)^m$ yield a matching lower bound $\KL(\Prob_1 \| \Prob_2) \ge c_2 n h^2 b^{2m}$ (since $w_m \in L^2([T, U])$ for every $m = 2K \ge 2$ and $\int (r^2 - A_0)^{2m}\,d\alpha\,d\delta \asymp b^{2m}$), confirming that the constructed pair's exact full-spectrum relative entropy is $\Theta(n h^2 b^{4K})$. Combining Pinsker's inequality $\TV \le \sqrt{\KL/2}$ with Le Cam's two-point testing inequality gives minimax risk at least $\Delta(1 - \sqrt{\KL/2})/4$ for any pair separated by metric distance $\Delta$.
+
+\subsection{Separated and Merging Minimax Theorems}
+
+\needspace{5\baselineskip}
+\begin{theorem}[Minimax Rate for Separated Masses]
+\label{thm:separated}
+Over the separated class $\mathcal{P}_{\mathrm{sep}}(K, \gamma, w_-, w_+)$ and background class $\mathcal{B}$, with velocity and energy envelopes satisfying~\eqref{eq:envelope} for the lower bound, the minimax expected $\ell_\infty$ estimation error for the ordered vector $(\lambda_1, \dots, \lambda_K)$ (and equivalently for the ordered physical masses $(m_1, \dots, m_K)$) obeys
+\[
+\inf_{\widehat{\lambda}} \sup_{\rho \in \mathcal{P}_{\mathrm{sep}},\, B \in \mathcal{B}} \E_{\rho, B}\,\|\widehat{\lambda} - \lambda\|_\infty \;\asymp\; \min\!\left(1,\, n^{-1/2} b^{-2K}\right),
+\]
+with constants independent of $n$ and $b$. In particular, attaining a small fixed precision requires worst-case exposure $n \asymp b^{-4K}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound:} Reparameterize weights as $u_i = \lambda_i w_i > 0$, mapping $(\lambda_1, \dots, \lambda_K, u_1, \dots, u_K)$ to moments $\sum_i u_i \lambda_i^r$ ($0 \le r \le 2K - 1$). This polynomial map is injective on the compact separated parameter set (Theorem~\ref{thm:ident}). Its Jacobian pairs perturbations with $(P(\lambda_i), u_i P'(\lambda_i))$ over polynomials $P$ of degree $< 2K$; a vector in the left nullspace would produce a polynomial of degree $< 2K$ with $K$ double roots, forcing $P \equiv 0$, so the Jacobian has a strictly positive minimum singular value on the compact parameter space. Uniformly bounded second derivatives on the convex hull give a uniform inverse Lipschitz bound on all sufficiently close parameter pairs, while compactness and injectivity bound the ratio on the closed complement of close pairs. Combining this global inverse Lipschitz bound with~\eqref{eq:moment_rate} and the bounded diameter of $I$ (for the saturated regime) proves the upper rate.
+
+\emph{Lower bound:} Pick interior nodes $x_1 < \dots < x_K$ in $I$ separated by strictly more than $\gamma$ and choose $w_* \in (w_-, w_+)$. Define interlaced nodes
+\[
+\lambda_{2i-1} = x_i, \qquad \lambda_{2i} = x_i + \epsilon s_i, \qquad
+s_i := \left(w_* x_i \prod_{j \neq i} (x_i - x_j)^2\right)^{-1}, \qquad 1 \le i \le K.
+\]
+Setting $h = \epsilon$ in Theorem~\ref{thm:halo}, factoring out the within-pair gap $\epsilon s_i$ shows $\epsilon |d_{2i-1}|, \epsilon |d_{2i}| \to w_*$ simultaneously for every $1 \le i \le K$ as $\epsilon \downarrow 0$, while the stationary zero-column term is $O(\epsilon)$ and fits inside $\mathcal{B}$ above a common positive baseline. The ordered scale vectors differ by $\epsilon \max_i s_i$. Choosing $\epsilon = c_* \min(1, n^{-1/2} b^{-m})$ with $c_* > 0$ small enough for admissibility and $\KL \le 1/2$ in~\eqref{eq:kl_bound} yields the matching lower rate.
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{theorem}[Minimax Rate for Merging Masses]
+\label{thm:merging}
+Over the merging class $\mathcal{P}_{\mathrm{mrg}}(K, s_-, s_+)$ (with unknown total signal weight and no minimum mass gap) and background class $\mathcal{B}$, under the same envelope conditions~\eqref{eq:envelope} for the lower bound, the minimax expected one-dimensional Wasserstein-$1$ error for the normalized mass marginal $\overline{M} := M / M(I)$ obeys
+\[
+\inf_{\widehat{\overline{M}}} \sup_{\rho \in \mathcal{P}_{\mathrm{mrg}},\, B \in \mathcal{B}} \E_{\rho, B}\, W_1(\widehat{\overline{M}}, \overline{M}) \;\asymp\; \min\!\left(1,\, \left(n^{-1/2} b^{-2K}\right)^{1/(2K-1)}\right),
+\]
+with constants independent of $n$ and $b$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound:} Let $M, M'$ have moment discrepancy $\delta = \max_{1\le k\le 2K} |\mu_k(M) - \mu_k(M')|$. If $\delta = 0$, Theorem~\ref{thm:ident} gives $M = M'$. For $\delta > 0$, tilt each measure to the probability $d\widetilde{M} = \lambda\,dM / \mu_1(M)$, whose normalization lies in $[\lambda_- s_-, \lambda_+ s_+]$, so $\widetilde{M}$ and $\widetilde{M}'$ agree in moments $0, \dots, 2K-1$ to $O(\delta)$. Since $1/\lambda$ is positive, bounded, and Lipschitz on $I$, passing back from $\widetilde{M}$ to $\overline{M}$ is Lipschitz in $W_1$ (by Kantorovich--Rubinstein duality against unit-Lipschitz tests anchored at one endpoint of $I$). For any anchored unit-Lipschitz test $f$ on $I$ (extended constantly outside $I$), convolving with a fixed smooth compact probability kernel scaled to width $\tau \in (0, 1]$ gives $\|f - f_\tau\|_\infty = O(\tau)$ and $\|f_\tau^{(j)}\|_\infty \le C_j \tau^{1-j}$ ($j \ge 1$). Interpolating $f_\tau$ across the at most $2K$ union support points of $\widetilde{M}$ and $\widetilde{M}'$ in Newton basis (as in~\cite{Wu2020}, Proposition~1) bounds the $j$-th divided difference by $\|f_\tau^{(j)}\|_\infty / j!$, and each degree-$j$ Newton product $\prod(x - x_i)$ has absolute monomial coefficient sum at most $(1 + \max_I |x|)^j$, so the total absolute monomial coefficient sum is $O(\tau^{-(2K-2)})$ uniformly regardless of node spacing. Integrating against $\widetilde{M} - \widetilde{M}'$ yields $W_1(\overline{M}, \overline{M}') \le C(\tau + \delta \tau^{-(2K-2)})$. Optimizing $\tau = \delta^{1/(2K-1)}$ for $0 < \delta \le 1$, using the bounded diameter of $I$ for $\delta > 1$, applying~\eqref{eq:moment_rate}, and invoking Jensen's inequality gives the upper bound.
+
+\emph{Lower bound:} Fix an interior point $x \in I$, place $m = 2K$ equally spaced nodes $\lambda_i = x + (i-1)\epsilon$ ($1 \le i \le m$), and set $h = c_0 \epsilon^{m-1}$ in Theorem~\ref{thm:halo}. Then
+\[
+h |d_i| \;=\; \frac{c_0}{\lambda_i (i-1)! (m-i)!}, \qquad 1 \le i \le m.
+\]
+Because $\sum_{i=1}^m (-1)^{m-i}\binom{m-1}{i-1} = 0$, as $\epsilon \downarrow 0$ the positive and negative sign classes converge to the same positive total weight; choosing $c_0$ places this common limit strictly inside $(s_-, s_+)$ while keeping the $O(\epsilon^{m-1})$ zero-column background admissible inside $\mathcal{B}$ above a common positive baseline. Because the two normalized supports alternate with mutual separation at least $\epsilon$, every coupling has transport cost at least $\epsilon$, so $W_1(\overline{M}_1, \overline{M}_2) \ge \epsilon$. Taking $\epsilon = c_* \min(1, (n^{-1/2} b^{-m})^{1/(m-1)})$ makes $\KL \le 1/2$ in~\eqref{eq:kl_bound} and proves the matching lower bound.
+\end{proof}
+
+\section{Numerical Verification and Physical Detector Regimes}
+\label{sec:numerics}
+
+To verify selected algebraic identities, interval enclosures, nuisance projections, threshold regimes, orbital probability representations, and minimax relative-entropy scaling laws across independent numerical architectures, we executed two standalone reproducibility suites (archived with integrity checksums in the accompanying GitHub and Zenodo reproducibility supplements).
+
+\subsection{Interval Enclosures, Exact Rational Series, High-Precision Checks, and Haar Orbital Sampling}
+
+The primary verification suite separates its methods explicitly by precision regime:
+\begin{enumerate}
+\item \emph{Algebraic confluent determinant identities of~\eqref{eq:confluent_id} (70-digit working-precision interval arithmetic):} Using rigorously outward $\pm 10^{-66}$ truncation tail bounds and zero-pivot guards, all $16/16$ interval enclosures across $K = 1, 2, 3, 4$ ($m = 2, 4, 6, 8$)---comprising twelve nondegenerate $(t, r)$ test points and four $r = \sqrt{A_0}$ ($b = 0$) repeated-column null checks---contain $0$. (This verifies the algebraic confluent cofactor identity~\eqref{eq:confluent_id} directly and independently of the probabilistic orbital representation~\eqref{eq:harish_chandra}, which is tested separately by Haar sampling in Item~6 below.) Relative endpoint discrepancies span $9.1 \times 10^{-65}$ to $6.7 \times 10^{-61}$ ($K=1$), $3.9 \times 10^{-62}$ to $8.7 \times 10^{-51}$ ($K=2$), $2.4 \times 10^{-57}$ to $2.9 \times 10^{-39}$ ($K=3$), and $4.6 \times 10^{-51}$ to $1.7 \times 10^{-26}$ ($K=4$). All four $r = \sqrt{A_0}$ null controls enclose $0$ with maximum absolute endpoint discrepancy $\le 2.02 \times 10^{-59}$.
+\item \emph{Independent exact rational Schur-branching verification:} Two independent exact rational implementations expanding $j_0$ by Cauchy--Binet into Schur polynomials $s_\alpha(X) s_\alpha(Y)$ (using zero matrix determinants, zero numerical derivatives, and zero confluent limits) verified~\eqref{eq:confluent_id} identically through degree $10$ in $u = -t^2$ (order $t^{20}$), confirming exact vanishing of all orders below $m = 2K$:
+  \begin{itemize}
+  \item Primary test case ($r^2 - A_0 = 1/4$, $K = 1, 2, 3$): exact rational leading coefficients $1/1920$, $1/92897280$, and $1/25505877196800$;
+  \item Independent deterministic supplement test case ($r^2 - A_0 = 1/8$, $K = 1, 2, 3, 4$): exact rational leading coefficients $1/7680$, $1/1486356480$, $1/1632376140595200$, and $1/5967444809651060736000$, along with halved squared-radius offset, reflected, centered-null, and omitted-background negative controls.
+  \end{itemize}
+\item \emph{Multi-species recovery, nonnegative periodic nuisances, and Keplerian projection (60-digit working-precision floating point; Theorems~\ref{thm:ident}--\ref{thm:kepler}):} On an anisotropic two-species five-stream benchmark ($\lambda = (0.6, 1.4)$, weights $(0.4, 0.6)$) with genuinely nonnegative energy-level periodic backgrounds $B(E, \alpha, \delta) \ge 0$, Table~\ref{tab:kepler} records all signal-recovery residuals and negative controls (on the Kepler difference-channel projected row, the $10^{-53}$ cancellation residuals vary only at the $10^{-56}$ level across independent arbitrary-precision backends, remaining well below $3 \times 10^{-53}$ and $8 \times 10^{-53}$). Furthermore, the Parseval tail lower bound $\|r\|_2 \ge [A - (k/\kappa)^2]_+ / \sqrt{D_M}$ held across all $10/10$ tested $(e, k, \kappa)$ cases ($e \in \{0.0167, 0.20\}$, $k \in \{2, 4, 10, 20\}$): at Earth's eccentricity $e = 0.0167$, the sum-channel functional norm equals $1.000000$ (to six decimals), while the difference-channel norm for $\kappa = k$ decreases from $29.94$ ($k=2$) to $2.96$ ($k=20$) (and equals $6.0094$ at $(k, \kappa) = (20, 19)$).
+\item \emph{3D harmonic-Laplacian identity and positive thresholds (60-digit floating point; Theorems~\ref{thm:algebraic}--\ref{thm:threshold}):} The multi-velocity $l=1, 2$ harmonic-Laplacian identity of Theorem~\ref{thm:algebraic} holds to max error $2.04 \times 10^{-56}$. (For comparison, elementary non-constructive jet dimension counts yield sufficient orders $N = 88$ on the two-cycle Laurent space and $N = 183$ on the quartic quotient, which Theorem~\ref{thm:algebraic}'s constructive operator~\eqref{eq:annihilator} and Kelvin-inversion bound sharpen to the exact minimum $N_{\min} = 8$.) Under positive thresholds, the always-visible kernel $W_k(E) = E^{k-1/2}(E-T)$ ($T=0.4$) recovers both mass parameters $\lambda_j$ and both species mean 3D velocity coordinates to maximum absolute discrepancy $2.75 \times 10^{-54}$. On a three-species threshold-crossing benchmark on a $64 \times 64$ phase design ($T = 0.6$, $T/(4C) = 0.80$) containing a permanently hidden species ($\lambda_0 = 0.25$, $\max q = 0.390625 < T$), a sub-cutoff crossing species ($\lambda_1 = 0.60$), and a super-cutoff crossing species ($\lambda_2 = 1.60$), the ratio of successive monic Chebyshev orders $k+1$ and $k$ recovers $\lambda_2 = 1.60$ exponentially fast: relative error drops from $9.26 \times 10^{-4}$ ($k=6$) to $1.79 \times 10^{-5}$ ($k=10$), $8.77 \times 10^{-8}$ ($k=14$), and $1.16 \times 10^{-9}$ ($k=22$), strictly inside the $4(1/2)^k$ bound for this configuration.
+\item \emph{Exact thick-shell moments and Theorems~\ref{thm:separated}--\ref{thm:merging} weight checks (60-digit floating point):} Using compact $C^{d-1}$ polynomial radial shells $\eta_0(u) \propto [(u-L)(R_{\mathrm{out}}-u)]^d$ strictly above $T = 0.5$ ($K = 1, d=7$; $K=2, d=11$, supplying all derivatives required by Theorem~\ref{thm:halo}), the 3D normalization error is $\le 2.58 \times 10^{-53}$, the identity $p_\eta'(s) = -2\pi s \eta_0(|s|)$ holds to $\le 1.33 \times 10^{-59}$, all lower signed moments $M_j$ ($0 \le j < m$) vanish identically, and $M_m = h(r^2 - A_0)^m$ matches target values $0.0576$ ($K=1$) and $0.00331776$ ($K=2$) to $\le 9.73 \times 10^{-63}$. Theorem~\ref{thm:separated}'s tailored separated weights converge to $w_*$ with error $2.79 \times 10^{-8}$ at $\epsilon = 10^{-8}$, and Theorem~\ref{thm:merging}'s merging-class total weight balance holds to $1.00 \times 10^{-18}$ at $\epsilon = 10^{-6}$.
+\item \emph{Direct Haar-random $SO(5)$--$SO(15)$ verification of~\eqref{eq:harish_chandra} and Lemma~\ref{lem:pencil}:} Across $1.2 \times 10^5$ double-precision Haar-random $SO(5)$--$SO(15)$ quaternionic-pencil draws ($2 \times 10^4$ draws per group across all six $K = 1, 2, 3$ left and right orbital laws), all $6/6$ empirical sample norms lie strictly inside~\eqref{eq:support_bound} and all $24/24$ correlated four-frequency characteristic-function checks ($t \in \{0.5, 1.5, 3.0, 5.0\}$) agree with analytic $H_N(X, Y; t)$ (maximum standardized discrepancy $1.7408 < 1.75$). In an extended $3 \times 10^6$-draw double-precision Haar verification ($5 \times 10^5$ draws per group across $N = 2, \dots, 7$), every empirical sample norm satisfied~\eqref{eq:support_bound} (e.g., $\max|\bZ| = 2.4745 \le 2.4765$ for $SO(5)$, $4.5196 \le 5.3003$ for $SO(9)$, and $4.9594 \le 9.7169$ for $SO(15)$ at $r^2 = 1.65$) and all $24/24$ four-frequency evaluations agreed with analytic $H_N(X, Y; t)$ with maximum standardized discrepancy $1.0601 < 1.061$.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Configuration ($K{=}2$ Benchmark)} & \textbf{Channel} & \textbf{Moment Err} & \textbf{Mass/Wt Err} & \textbf{Mean 3D $\bv$ Err} \\
+\midrule
+Circular ($e{=}0$), stationary bg & $C_+$ & $1.86 \times 10^{-55}$ & $1.20 \times 10^{-54}$ & $2.61 \times 10^{-54}$ \\
+Circular ($e{=}0$), periodic (neg.\ ctrl) & Raw $C_+$ & $677.47$ & --- & --- \\
+Circular ($e{=}0$), periodic nuisance & Anti-solar $C_-$ & $8.33 \times 10^{-52}$ & $5.40 \times 10^{-51}$ & $1.18 \times 10^{-50}$ \\
+Kepler ($e{=}0.0167$), mean-solar (neg.\ ctrl) & Raw sum & $2.95 \times 10^{-3}$ & --- & --- \\
+Kepler ($e{=}0.0167$), mean-solar nuisance & Proj.\ $L_{k,\kappa,l}$ (sum) & $1.29 \times 10^{-53}$ & $8.34 \times 10^{-53}$ & $1.82 \times 10^{-52}$ \\
+Kepler ($e{=}0.0167$), mean-solar (neg.\ ctrl) & Raw diff & $3354.98$ & --- & --- \\
+Kepler ($e{=}0.0167$), mean-solar nuisance & Proj.\ $L_{k,\kappa,l}$ (diff) & $4.37 \times 10^{-54}$ & $2.65 \times 10^{-53}$ & $7.17 \times 10^{-53}$ \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{60-digit anisotropic $K=2$ five-stream recovery under circular and Keplerian orbits with nonnegative periodic annual, sidereal, and mean-solar backgrounds (Theorems~\ref{thm:ident}--\ref{thm:kepler}). Negative controls confirm severe contamination before anti-solar selection or oblique projection.}
+\label{tab:kepler}
+\end{table}
+
+\subsection{Independent 110--158-Digit Deterministic Full-Spectrum Poisson KL Verification}
+\label{sec:kl_verify}
+
+To verify the full-spectrum relative-entropy scaling $\KL \asymp h^2 b^{4K}$ (separated) and $\KL \asymp \epsilon^{2(2K-1)} b^{4K}$ (merging) without factoring out the predicted power of $b$ or relying on stochastic cancellation, we independently evaluated the exact positive and negative orbital spectra by forming the orbital cofactors and signed sums at 110--158 decimal digits via confluent speed determinants, followed by double-precision cosine Fourier inversion and energy integration of the projected densities $2p(\sqrt{E})$ across $T = 0$ and $T = 0.5$ thick-shell models ($d = 2m+3$, baseline $0.05$; all reported $\KL$ values are per unit exposure, and all checks are empirical deterministic convergence comparisons rather than rigorous interval enclosures). To prevent floating-point cancellation down to $\KL \sim 10^{-73}$, the contrast density $D = r_1 - r_2$ is formed from the high-precision signed orbital sums before Fourier inversion and the exact Poisson $\KL$ integrand is evaluated via the cancellation-free factored identity $r_1\log(r_1/r_2) - r_1 + r_2 = (D^2 / r_2)\,\psi(D/r_2)$, where $\psi(u) := ((1+u)\log(1+u) - u)/u^2$ (evaluated via Taylor series for $|u| < 10^{-4}$). Comparing $8 \times 8$, $16 \times 16$, and $32 \times 32$ phase grids revealed that an $8 \times 8$ angular grid aliases the level by up to $21.06\%$ at $K=3$ (where $(r^2 - A_0)^{12}$ has angular degree $12$), whereas $16 \times 16$ vs.\ $32 \times 32$ agrees to $\le 7.23 \times 10^{-7}$ across all 60 primary cases (48 separated and 12 merging, supplemented by 27 merging-gap sweep evaluations in Figure~\ref{fig:merging_kl} for 87 deterministic $\KL$ cases total) and increasing cosine modes from $768$ to $1024$ on the $8 \times 8$ design changes values by $< 10^{-14}$.
+
+At $T = 0.5$ and $b = 0.001$ on the converged $32 \times 32$ phase grid, the full-spectrum $\KL$ divergence per unit exposure equals $2.686277 \times 10^{-15}$ ($K=1$), $2.599168 \times 10^{-30}$ ($K=2$), and $9.115286 \times 10^{-46}$ ($K=3$). Unweighted log--log regressions on the converged $32 \times 32$ grid (over $b \in \{0.06, 0.03, 0.015, 0.007, 0.003, 0.001\}$ for separated pairs, and over the asymptotic merging window $\epsilon \in \{2\times 10^{-4}, 10^{-4}, 5\times 10^{-5}, 2.5\times 10^{-5}\}$ at $b = 0.02, T = 0.5$---chosen because the larger pre-asymptotic gap range $\epsilon \in [0.02, 0.16]$ exhibits finite-gap curvature with slopes $1.88, 5.34, 8.36$ before converging to the asymptotic exponents $2, 6, 10$) place all nine fitted slopes across the six theoretical exponents ($4, 8, 12$ at both $T=0$ and $T=0.5$, and $2, 6, 10$ at $T=0.5$) within $0.005$ absolute of theory (Table~\ref{tab:kl_slopes} and Figures~\ref{fig:separated_kl}--\ref{fig:merging_kl}).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth,
+  height=4.75cm,
+  xmode=log,
+  ymode=log,
+  xmin=0.00055, xmax=0.33,
+  ymin=1e-48, ymax=1e3,
+  xtick={0.001,0.003,0.01,0.03,0.1,0.25},
+  xticklabels={$10^{-3}$,$3{\times}10^{-3}$,$10^{-2}$,$3{\times}10^{-2}$,$10^{-1}$,$0.25$},
+  ytick={1e-45,1e-35,1e-25,1e-15,1e-5},
+  xlabel={Daily-to-annual speed ratio $b/a$ (log scale; $a{=}1$, $T{=}0.5$)},
+  ylabel={Poisson $\KL$},
+  xlabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  grid=both,
+  major grid style={gray!22},
+  minor grid style={gray!10},
+  legend columns=3,
+  legend style={at={(0.5,-0.34)}, anchor=north, font=\scriptsize, cells={anchor=west}, column sep=4pt, draw=gray!50, fill=white},
+  title style={font=\bfseries\footnotesize, at={(0.5,1.02)}, anchor=south},
+  title={Separated-species Poisson $\KL$ vs.\ $b/a$ ($32{\times}32$ grid)}
+]
+  \addplot[name path=eroof, domain=0.011:0.014, samples=2, draw=none, forget plot] {1e3};
+  \addplot[name path=efloor, domain=0.011:0.014, samples=2, draw=none, forget plot] {1e-48};
+  \addplot[earthBand, opacity=0.85, forget plot] fill between[of=efloor and eroof];
+  \draw[thin, densely dotted, provedGreen!80!black] (axis cs:0.011,1e-48) -- (axis cs:0.011,1e3);
+  \draw[thin, densely dotted, provedGreen!80!black] (axis cs:0.014,1e-48) -- (axis cs:0.014,1e3);
+  \draw[->, >=stealth, thick, provedGreen!70!black] (axis cs:0.0185,5e-3) -- (axis cs:0.0136,5e-3);
+  \node[font=\bfseries\scriptsize, text=provedGreen!70!black, anchor=west, align=left, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt] at (axis cs:0.019,5e-3)
+    {Terrestrial band $b/a{\in}[0.011,0.014]$};
+
+  \addplot[very thick, curveBlue, mark=*, mark size=1.9pt]
+    coordinates {(0.001,2.6863e-15) (0.003,2.1754e-13) (0.007,6.4453e-12) (0.015,1.3575e-10) (0.03,2.1666e-09) (0.06,3.4424e-08) (0.12,5.3870e-07) (0.25,9.2544e-06)};
+  \addlegendentry{$K{=}1$: slope $3.998$ ($4K{=}4$)}
+
+  \addplot[very thick, dashed, curveOrange, mark=square*, mark size=1.9pt, mark options={fill=white, draw=curveOrange, thick, solid}]
+    coordinates {(0.001,2.5992e-30) (0.003,1.7051e-26) (0.007,1.4976e-23) (0.015,6.6511e-21) (0.03,1.6974e-18) (0.06,4.2992e-16) (0.12,1.0569e-13) (0.25,3.0975e-11)};
+  \addlegendentry{$K{=}2$: slope $7.997$ ($4K{=}8$)}
+
+  \addplot[very thick, dashdotted, provedGreen, mark=triangle*, mark size=2.1pt]
+    coordinates {(0.001,9.1153e-46) (0.003,4.8437e-40) (0.007,1.2611e-35) (0.015,1.1806e-31) (0.03,4.8147e-28) (0.06,1.9394e-24) (0.12,7.4293e-21) (0.25,3.6002e-17)};
+  \addlegendentry{$K{=}3$: slope $11.996$ ($4K{=}12$)}
+
+  \node[font=\bfseries\scriptsize, text=provedGreen!70!black, anchor=east, align=right] at (axis cs:0.28,3e-41)
+    {Matching $SO(2N{+}1)$ lower bound:\\$n \asymp b^{-4K}$ (Thms.~\ref{thm:halo}--\ref{thm:separated})};
+\end{axis}
+\end{tikzpicture}
+\caption{Converged $32\times 32$ phase-grid deterministic full-spectrum Poisson $\KL$ divergence vs.\ daily-to-annual speed ratio $b/a$ at $a=1, T=0.5$ (Theorems~\ref{thm:halo}--\ref{thm:separated}). Six-point log--log slopes $3.998, 7.997, 11.996$ over $b\in[0.001, 0.06]$ match the exact theoretical exponents $4K = 4, 8, 12$; the shaded green band marks Earth's terrestrial speed ratios $b/a \in [0.011, 0.014]$.}
+\label{fig:separated_kl}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$K$ & \textbf{Sep.\ $b$-Slope} & \textbf{Sep.\ $b$-Slope} & \textbf{Theory} & \textbf{Mrg.\ $\epsilon$-Slope} & \textbf{Theory} & \textbf{Max $16$ vs.\ $32$} \\
+ & ($T{=}0$) & ($T{=}0.5$) & ($4K$) & ($b{=}0.02, T{=}0.5$) & ($2(2K{-}1)$) & \textbf{Grid Diff} \\
+\midrule
+1 & $3.997457$ & $3.997651$ & $4$ & $1.999856$ & $2$ & $2.73 \times 10^{-11}$ \\
+2 & $7.996886$ & $7.996936$ & $8$ & $5.999091$ & $6$ & $9.03 \times 10^{-10}$ \\
+3 & $11.995522$ & $11.995530$ & $12$ & $9.997536$ & $10$ & $7.23 \times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{Converged $32\times 32$ phase-grid deterministic full-spectrum Poisson $\KL$ log--log slopes (110--158-digit confluent orbital cofactors) matching Theorems~\ref{thm:separated}--\ref{thm:merging} within $0.005$ across all nine regimes.}
+\label{tab:kl_slopes}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth,
+  height=4.5cm,
+  xmode=log,
+  ymode=log,
+  xmin=1.8e-5, xmax=0.25,
+  ymin=1e-76, ymax=1e-8,
+  xtick={2.5e-5,1e-4,1e-3,1e-2,0.1},
+  xticklabels={$2.5{\times}10^{-5}$,$10^{-4}$,$10^{-3}$,$10^{-2}$,$10^{-1}$},
+  ytick={1e-70,1e-55,1e-40,1e-25,1e-10},
+  xlabel={Merging mass-scale gap $\epsilon$ (log scale; $b{=}0.02$, $T{=}0.5$)},
+  ylabel={Poisson $\KL$},
+  grid=both,
+  major grid style={gray!22},
+  minor grid style={gray!10},
+  legend columns=3,
+  legend style={at={(0.5,-0.38)}, anchor=north, font=\scriptsize, cells={anchor=west}, column sep=4pt, draw=gray!50, fill=white},
+  title style={font=\bfseries\footnotesize, at={(0.5,1.02)}, anchor=south},
+  title={Merging-species Poisson $\KL$ vs.\ gap $\epsilon$ ($32{\times}32$ grid)}
+]
+  \addplot[name path=aroof, domain=1.8e-5:2.4e-4, samples=2, draw=none, forget plot] {1e-8};
+  \addplot[name path=afloor, domain=1.8e-5:2.4e-4, samples=2, draw=none, forget plot] {1e-76};
+  \addplot[earthBand, opacity=0.75, forget plot] fill between[of=afloor and aroof];
+  \node[font=\bfseries\scriptsize, text=provedGreen!70!black, anchor=west, align=left] at (axis cs:2.2e-5,1e-31)
+    {Asymptotic window\\$\epsilon \le 2{\times}10^{-4}$};
+
+  \addplot[very thick, curveBlue, mark=*, mark size=1.9pt] coordinates
+    {(2.5e-5,1.1565e-18) (5e-5,4.6260e-18) (1e-4,1.8502e-17) (2e-4,7.3996e-17) (2e-3,7.3765e-15) (0.02,7.1486e-13) (0.04,2.7606e-12) (0.08,1.0283e-11) (0.16,3.5580e-11)};
+  \addlegendentry{$K{=}1$: slope $2.000$ ($2$)}
+
+  \addplot[very thick, dashed, curveOrange, mark=square*, mark size=1.9pt, mark options={fill=white, draw=curveOrange, thick, solid}] coordinates
+    {(2.5e-5,7.6364e-46) (5e-5,4.8859e-44) (1e-4,3.1253e-42) (2e-4,1.9980e-40) (2e-3,1.9590e-34) (0.02,1.6121e-28) (0.04,8.3444e-27) (0.08,3.5393e-25) (0.16,1.0454e-23)};
+  \addlegendentry{$K{=}2$: slope $5.999$ ($6$)}
+
+  \addplot[very thick, dashdotted, provedGreen, mark=triangle*, mark size=2.1pt] coordinates
+    {(2.5e-5,2.5266e-73) (5e-5,2.5853e-70) (1e-4,2.6434e-67) (2e-4,2.6988e-64) (2e-3,2.5586e-54) (0.02,1.5189e-44) (0.04,8.9257e-42) (0.08,3.2230e-39) (0.16,5.1622e-37)};
+  \addlegendentry{$K{=}3$: slope $9.998$ ($10$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Converged $32\times 32$ phase-grid deterministic full-spectrum Poisson $\KL$ divergence vs.\ merging mass-scale gap $\epsilon$ at $b = 0.02, T = 0.5$ (Theorem~\ref{thm:merging}). Inside the asymptotic window $\epsilon \in [2.5\times 10^{-5}, 2\times 10^{-4}]$ (shaded), fitted slopes $2.000, 5.999, 9.998$ match the exact theoretical exponents $2(2K-1) = 2, 6, 10$ across 73 orders of magnitude over $K = 1, 2, 3$.}
+\label{fig:merging_kl}
+\end{figure}
+
+\subsection{Physical Kinematics Across Representative Terrestrial Targets}
+
+To anchor the dimensionless theory in physical units, Table~\ref{tab:kinematics} reports Earth's orbital speed $a = 29.78\text{ km/s}$, latitude-dependent sidereal rotational speed $b = 0.4651\cos(\mathrm{lat})\text{ km/s}$, the dimensionless ratio $(b/a)^{-4}$, Lewin--Smith~\cite{Lewin1996} Helm nuclear form factors $F^2(E)$ (using standard nuclear skin thickness $s = 0.9\text{ fm}$ and radius parameters from~\cite{Lewin1996}, where the largest momentum-transfer argument across these windows is $2.92237 < \pi$ so no form-factor zero occurs), the exact threshold scales $4C_+ \lambda$, $4C_- \lambda$, and $\lambda(a+b)^2$, and the sufficient always-visible recentered speed $v_{\min}^{\mathrm{vis}} := \sqrt{T/\lambda} + a + b$ across representative underground sites (LNGS, SURF, CJPL).
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.75pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Target / Site} & $m_{\mathrm{DM}}$ & $b/a$ & $(b/a)^{-4}$ & $[T, U]$ & $F^2(T{\to}U)$ & $4C_+\lambda$ & $4C_-\lambda$ & $\lambda(a{+}b)^2$ & $v_{\min}^{\mathrm{vis}}$ \\
+ & (GeV) & ($\times 10^{-2}$) & ($\times 10^7$) & (keV) & & (keV) & (keV) & (keV) & (km/s) \\
+\midrule
+$^{131}\mathrm{Xe}$ (LNGS) & $10$ & $1.152$ & $5.67$ & $[1.0, 40]$ & $0.953{\to}0.111$ & $6.11{\times}10^{-4}$ & $2.63{\times}10^{-5}$ & $1.41{\times}10^{-2}$ & $283.5$ \\
+$^{131}\mathrm{Xe}$ (LNGS) & $100$ & $1.152$ & $5.67$ & $[1.0, 40]$ & $0.953{\to}0.111$ & $2.16{\times}10^{-2}$ & $9.29{\times}10^{-4}$ & $5.00{\times}10^{-1}$ & $72.7$ \\
+$^{73}\mathrm{Ge}$ (SURF) & $50$ & $1.117$ & $6.43$ & $[0.5, 30]$ & $0.991{\to}0.560$ & $1.03{\times}10^{-2}$ & $4.44{\times}10^{-4}$ & $2.46{\times}10^{-1}$ & $73.0$ \\
+$^{40}\mathrm{Ar}$ (LNGS) & $50$ & $1.152$ & $5.67$ & $[2.0, 50]$ & $0.985{\to}0.688$ & $1.07{\times}10^{-2}$ & $4.59{\times}10^{-4}$ & $2.47{\times}10^{-1}$ & $115.8$ \\
+$^{131}\mathrm{Xe}$ (CJPL) & $100$ & $1.377$ & $2.78$ & $[1.0, 40]$ & $0.953{\to}0.111$ & $2.58{\times}10^{-2}$ & $1.11{\times}10^{-3}$ & $5.02{\times}10^{-1}$ & $72.8$ \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{Physical kinematic scales across five representative terrestrial target/site benchmarks (LNGS, SURF, CJPL) anchoring the dimensionless theory in keV and km/s units (using Lewin--Smith~\cite{Lewin1996} Helm form factors).}
+\label{tab:kinematics}
+\end{table}
+
+These benchmark scales clarify the physical scope of our theorems without extrapolating beyond the proved hypotheses:
+\begin{itemize}
+\item \emph{Asymptotic exposure scaling vs.\ terrestrial forecasts:} With $b/a \sim 0.011\text{--}0.014$, $(b/a)^{-4}$ is of order $3\times 10^7\text{--}6\times 10^7$, illustrating the strong sensitivity to $b$ in the asymptotic minimax power $b^{-4K}$. Because Theorems~\ref{thm:separated}--\ref{thm:merging} are asymptotic minimax laws at fixed velocity envelope, background class, and normalized scales (and these illustrative $[T, U]$ windows need not cover the full high-speed endpoint of a typical Galactic halo), the power $b^{-4K}$ alone is not an absolute event-count forecast for a terrestrial experiment.
+\item \emph{Threshold comparison:} All five illustrative keV thresholds $T \in [0.5, 2.0]\text{ keV}$ exceed the sufficient Chebyshev crossing cutoffs $4C_\pm \lambda$ ($2.6\times 10^{-5}\text{--}2.58\times 10^{-2}\text{ keV}$) as well as $\lambda(a+b)^2$ ($0.014\text{--}0.502\text{ keV}$). Reaching the sufficient Chebyshev crossing condition $T < 4C\lambda$ on terrestrial targets requires sub-eV to $\sim 25\text{ eV}$ recoil thresholds (depending on mass, target, and channel); moreover, even a very low positive threshold $T > 0$ does not automatically guarantee always-visible support for an arbitrary velocity law extending down to $\bv = \bc$.
+\end{itemize}
+
+\FloatBarrier
+
+\section{Discussion}
+\label{sec:discussion}
+
+Our results establish both the exact time-resolved identifiability theory (Theorems~\ref{thm:ident}--\ref{thm:threshold} and Proposition~\ref{prop:fiber}) and the matching $b^{-4K}$ and $(n^{-1/2}b^{-2K})^{1/(2K-1)}$ statistical minimax laws (Theorems~\ref{thm:halo}--\ref{thm:merging}) for single-target elastic dark-matter detection. Every load-bearing model hypothesis must be kept explicit: the theorems assume elastic contact scattering (speed-independent total cross section) with known positive form factor and instrumental response on $[T, U]$, a stationary halo in the inertial frame (neglecting gravitational focusing by the Sun and time-evolving streams), an upper energy endpoint $U$ covering all signal support, and (for the lower bounds) an admissible velocity envelope containing the outer shell~\eqref{eq:envelope} and bounded stationary background room. Real finite-duration terrestrial recordings trace a one-dimensional trajectory rather than an independent two-dimensional phase grid; a finite signal Gram matrix alone does not eliminate arbitrary periodic nuisances on a single finite time trace without additional design or nuisance-bandwidth assumptions, and a seasonally modulated sidereal nuisance can contaminate both sidebands. Similarly, the two-cycle locus~\eqref{eq:twocycle} is the two-body plus rigid-rotation terrestrial idealization; in reality, Earth's $\approx 12.4\text{ m/s}$ reflex motion around the Earth--Moon barycenter ($\ell/b \approx 0.04$) adds a tilted third cycle that breaks the exact algebraic-surface obstruction for unrestricted continuous measures via Theorem~\ref{thm:algebraic}(3) while contributing negligible statistical power.
+
+Four concrete open problems emerge directly from our theorems:
+
+\begin{openquestion}[The Intermediate Threshold-Crossing Window $4C\lambda < T < \lambda(a+b)^2$]
+\label{oq:threshold_window}
+Theorem~\ref{thm:threshold} proves exact full-torus recovery of the mass marginal (and finite-mixture three-dimensional velocity laws) strictly above $\lambda > T/(4C)$ via monic Chebyshev weighting, and proves exact non-identifiability of an open velocity ball around the recentered origin whenever $T > \lambda(a+b)^2$. Whether the sharp threshold-crossing identifiability boundary lies at $T = 4C\lambda$, at $T = \lambda(a+b)^2$, or at an intermediate geometry-dependent critical value remains open.
+\end{openquestion}
+
+\begin{openquestion}[Sharp Minimax Rates Under Unrestricted Threshold Crossings and Tight Escape-Speed Caps]
+\label{oq:escape_cap}
+Theorems~\ref{thm:separated} and~\ref{thm:merging} establish sharp minimax rates when $T = 0$ or when support stays strictly above $T > 0$ inside the velocity envelope~\eqref{eq:envelope}. Determining the sharp minimax rate when (a) components are permitted to cross threshold $T > 0$ arbitrarily, or (b) the admissible velocity envelope $V$ is constrained tightly below a realistic Galactic escape-speed cap (precluding the outer shell~\eqref{eq:envelope} at large $K$ or large $T$), remains open.
+\end{openquestion}
+
+\begin{openquestion}[Minimax Rates for Full Three-Dimensional Velocity Reconstruction]
+\label{oq:velocity_rate}
+Theorems~\ref{thm:separated} and~\ref{thm:merging} characterize the exact minimax risk for the \emph{mass} marginal (separated $\ell_\infty$ and merging $W_1$) using only the top $2K$ mixed harmonics. Determining the sharp minimax rate (in $n$ and $b$, measured in a weak metric such as $W_1$, since arbitrarily close point streams remain separated in total variation) for recovering the individual three-dimensional velocity distributions $\rho_j$ in Theorem~\ref{thm:ident}---where both deficit extrapolation and spherical-mean inversion enter---is open.
+\end{openquestion}
+
+\begin{openquestion}[Velocity-Dependent EFT Operators, Inelastic Scattering, and Gravitational Focusing]
+\label{oq:eft}
+Our moment representation~\eqref{eq:moment} relies on contact scattering with speed-independent total cross section ($K(E, q) = \mathbf{1}\{0 < E \le q\}/\sqrt{q}$). Extending the mixed-harmonic cancellation, algebraic-surface classification, explicit annihilators, and Harish-Chandra lower bounds to momentum-transfer ($Q_{\mathrm{tr}}^2$) or transverse-velocity ($v_\perp^2$) dependent non-relativistic EFT operators, endothermic or exothermic inelastic dark matter, or gravitational focusing by the Sun (which breaks translational stationarity of the halo) is a natural next step.
+\end{openquestion}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begingroup
+\renewcommand{\bibliofont}{\footnotesize\linespread{0.90}\selectfont}
+\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Agranovsky1996}
+M.~L.~Agranovsky and E.~T.~Quinto,
+\emph{Injectivity sets for the Radon transform over circles and complete systems of radial functions},
+J.\ Funct.\ Anal.\ \textbf{139} (1996), no.~2, 383--414,
+\href{https://doi.org/10.1006/jfan.1996.0090}{doi:10.1006/jfan.1996.0090}.
+
+\bibitem{Blanco2026}
+C.~Blanco, J.~W.~Foster, Y.~Kahn, and B.~Lillard,
+\emph{Statistics of daily modulation in dark matter direct detection experiments},
+\href{https://arxiv.org/abs/2602.15947}{arXiv:2602.15947} (2026).
+
+\bibitem{Catena2018}
+R.~Catena, A.~Ibarra, A.~Rappelt, and S.~Wild,
+\emph{Halo-independent comparison of direct detection experiments in the effective theory of dark matter--nucleon interactions},
+J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{07} (2018), 028,
+\href{https://doi.org/10.1088/1475-7516/2018/07/028}{doi:10.1088/1475-7516/2018/07/028}.
+
+\bibitem{Chen2026}
+M.~Chen, G.~B.~Gelmini, V.~Takhistov, and K.~Yasuda,
+\emph{Halo-independent quantum sensor probes of low-velocity dark matter},
+\href{https://arxiv.org/abs/2606.25129}{arXiv:2606.25129} (2026).
+
+\bibitem{Drees2007}
+M.~Drees and C.-L.~Shan,
+\emph{Reconstructing the velocity distribution of WIMPs from direct dark matter detection data},
+J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{06} (2007), 011,
+\href{https://doi.org/10.1088/1475-7516/2007/06/011}{doi:10.1088/1475-7516/2007/06/011}.
+
+\bibitem{Drees2008}
+M.~Drees and C.-L.~Shan,
+\emph{Model-independent determination of the WIMP mass from direct dark matter detection data},
+J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{06} (2008), 012,
+\href{https://doi.org/10.1088/1475-7516/2008/06/012}{doi:10.1088/1475-7516/2008/06/012}.
+
+\bibitem{Folsom2025}
+D.~Folsom, C.~Blanco, M.~Lisanti, L.~Necib, M.~Vogelsberger, and L.~Hernquist,
+\emph{Dark matter velocity distributions for direct detection: Astrophysical uncertainties are smaller than they appear},
+Phys.\ Rev.\ Lett.\ \textbf{135} (2025), 211004,
+\href{https://doi.org/10.1103/wmpq-mw4h}{doi:10.1103/wmpq-mw4h},
+\href{https://arxiv.org/abs/2505.07924}{arXiv:2505.07924}.
+
+\bibitem{Fox2011a}
+P.~J.~Fox, G.~D.~Kribs, and T.~M.~P.~Tait,
+\emph{Interpreting dark matter direct detection independently of the local velocity and density distribution},
+Phys.\ Rev.\ D \textbf{83} (2011), 034007,
+\href{https://doi.org/10.1103/PhysRevD.83.034007}{doi:10.1103/PhysRevD.83.034007}.
+
+\bibitem{Fox2011b}
+P.~J.~Fox, J.~Liu, and N.~Weiner,
+\emph{Integrating out astrophysical uncertainties},
+Phys.\ Rev.\ D \textbf{83} (2011), 103514,
+\href{https://doi.org/10.1103/PhysRevD.83.103514}{doi:10.1103/PhysRevD.83.103514}.
+
+\bibitem{Gelmini2017}
+G.~B.~Gelmini, J.-H.~Huh, and S.~J.~Witte,
+\emph{Unified halo-independent formalism from convex hulls for direct dark matter searches},
+J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{12} (2017), 039,
+\href{https://doi.org/10.1088/1475-7516/2017/12/039}{doi:10.1088/1475-7516/2017/12/039}.
+
+\bibitem{Gondolo2002}
+P.~Gondolo,
+\emph{Recoil momentum spectrum in directional dark matter detectors},
+Phys.\ Rev.\ D \textbf{66} (2002), 103513,
+\href{https://doi.org/10.1103/PhysRevD.66.103513}{doi:10.1103/PhysRevD.66.103513}.
+
+\bibitem{Gondolo2012}
+P.~Gondolo and G.~B.~Gelmini,
+\emph{Halo independent comparison of direct dark matter detection data},
+J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{12} (2012), 015,
+\href{https://doi.org/10.1088/1475-7516/2012/12/015}{doi:10.1088/1475-7516/2012/12/015}.
+
+\bibitem{HerreroGarcia2015}
+J.~Herrero-Garcia,
+\emph{Halo-independent tests of dark matter annual modulation signals},
+J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{09} (2015), 012,
+\href{https://doi.org/10.1088/1475-7516/2015/09/012}{doi:10.1088/1475-7516/2015/09/012}.
+
+\bibitem{HerreroGarcia2019}
+J.~Herrero-Garcia, Y.~M\"uller, and T.~Schwetz,
+\emph{Astrophysics-independent determination of dark matter parameters from two direct detection signals},
+Phys.\ Dark Univ.\ \textbf{26} (2019), 100393,
+\href{https://doi.org/10.1016/j.dark.2019.100393}{doi:10.1016/j.dark.2019.100393},
+\href{https://arxiv.org/abs/1908.07037}{arXiv:1908.07037}.
+
+\bibitem{HerreroGarcia2017}
+J.~Herrero-Garcia, A.~Scaffidi, M.~White, and A.~G.~Williams,
+\emph{On the direct detection of multi-component dark matter: sensitivity studies and parameter estimation},
+J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{11} (2017), 021,
+\href{https://doi.org/10.1088/1475-7516/2017/11/021}{doi:10.1088/1475-7516/2017/11/021}.
+
+\bibitem{Ibarra2017}
+A.~Ibarra and A.~Rappelt,
+\emph{Optimized velocity distributions for direct dark matter detection},
+J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{08} (2017), 039,
+\href{https://doi.org/10.1088/1475-7516/2017/08/039}{doi:10.1088/1475-7516/2017/08/039}.
+
+\bibitem{Kavanagh2015}
+B.~J.~Kavanagh,
+\emph{Discretising the velocity distribution for directional dark matter experiments},
+J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{07} (2015), 019,
+\href{https://doi.org/10.1088/1475-7516/2015/07/019}{doi:10.1088/1475-7516/2015/07/019}.
+
+\bibitem{Kavanagh2013}
+B.~J.~Kavanagh and A.~M.~Green,
+\emph{Model independent determination of the dark matter mass from direct detection experiments},
+Phys.\ Rev.\ Lett.\ \textbf{111} (2013), 031302,
+\href{https://doi.org/10.1103/PhysRevLett.111.031302}{doi:10.1103/PhysRevLett.111.031302}.
+
+\bibitem{Lee2013}
+S.~K.~Lee, M.~Lisanti, and B.~R.~Safdi,
+\emph{Dark-matter harmonics beyond annual modulation},
+J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{11} (2013), 033,
+\href{https://doi.org/10.1088/1475-7516/2013/11/033}{doi:10.1088/1475-7516/2013/11/033}.
+
+\bibitem{Lewin1996}
+J.~D.~Lewin and P.~F.~Smith,
+\emph{Review of mathematics, numerical factors, and corrections for dark matter experiments based on elastic nuclear recoil},
+Astropart.\ Phys.\ \textbf{6} (1996), no.~1, 87--112,
+\href{https://doi.org/10.1016/S0927-6505(96)00047-3}{doi:10.1016/S0927-6505(96)00047-3}.
+
+\bibitem{McSwiggen2018}
+C.~McSwiggen,
+\emph{The Harish-Chandra integral: An introduction with examples},
+Enseign.\ Math.\ \textbf{67} (2021), no.~3/4, 229--299,
+\href{https://doi.org/10.4171/lem/1017}{doi:10.4171/lem/1017},
+\href{https://arxiv.org/abs/1806.11155}{arXiv:1806.11155v2}.
+
+\bibitem{Shao2026}
+J.~Shao, A.~Addazi, X.~Wang, G.~Fang, and Y.-F.~Cai,
+\emph{Quantifying the impact of Galactic dark matter halo models on LZ results},
+\href{https://arxiv.org/abs/2611.29197}{arXiv:2611.29197} (2026).
+
+\bibitem{Wu2020}
+Y.~Wu and P.~Yang,
+\emph{Optimal estimation of Gaussian mixtures via denoised method of moments},
+Ann.\ Statist.\ \textbf{48} (2020), no.~4, 1981--2007,
+\href{https://doi.org/10.1214/19-AOS1873}{doi:10.1214/19-AOS1873}.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
