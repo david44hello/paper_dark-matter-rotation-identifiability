@@ -1,0 +1,23 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "DarkMatterRotation.sec2_model_and_moment_representation",
+    "DarkMatterRotation.thm1_two_cycle_identifiability",
+    "DarkMatterRotation.thm2_kepler_periodic_identifiability",
+    "DarkMatterRotation.thm3_algebraic_surface_dichotomy",
+    "DarkMatterRotation.prop1_fixed_marginal_fiber_dichotomy",
+    "DarkMatterRotation.thm4_positive_threshold_recovery",
+    "DarkMatterRotation.lem1_harish_chandra_quaternionic_pencil",
+    "DarkMatterRotation.thm5_almost_coincident_halos",
+    "DarkMatterRotation.thm6_minimax_separated_masses",
+    "DarkMatterRotation.thm7_minimax_merging_masses"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
