@@ -1,0 +1,25 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import DarkMatterRotation
+
+#check @DarkMatterRotation.sec2_model_and_moment_representation
+#print axioms DarkMatterRotation.sec2_model_and_moment_representation
+#check @DarkMatterRotation.thm1_two_cycle_identifiability
+#print axioms DarkMatterRotation.thm1_two_cycle_identifiability
+#check @DarkMatterRotation.thm2_kepler_periodic_identifiability
+#print axioms DarkMatterRotation.thm2_kepler_periodic_identifiability
+#check @DarkMatterRotation.thm3_algebraic_surface_dichotomy
+#print axioms DarkMatterRotation.thm3_algebraic_surface_dichotomy
+#check @DarkMatterRotation.prop1_fixed_marginal_fiber_dichotomy
+#print axioms DarkMatterRotation.prop1_fixed_marginal_fiber_dichotomy
+#check @DarkMatterRotation.thm4_positive_threshold_recovery
+#print axioms DarkMatterRotation.thm4_positive_threshold_recovery
+#check @DarkMatterRotation.lem1_harish_chandra_quaternionic_pencil
+#print axioms DarkMatterRotation.lem1_harish_chandra_quaternionic_pencil
+#check @DarkMatterRotation.thm5_almost_coincident_halos
+#print axioms DarkMatterRotation.thm5_almost_coincident_halos
+#check @DarkMatterRotation.thm6_minimax_separated_masses
+#print axioms DarkMatterRotation.thm6_minimax_separated_masses
+#check @DarkMatterRotation.thm7_minimax_merging_masses
+#print axioms DarkMatterRotation.thm7_minimax_merging_masses
