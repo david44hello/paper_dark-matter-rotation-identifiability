@@ -1,14 +1,14 @@
 # Earth's Rotation Breaks the Dark-Matter Mass–Velocity Degeneracy
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
-**Version:** v4
+**Version:** v5
 **Permanent record:** https://mathpreprints.org/WENTA.GSOTA
-**Zenodo DOI (v4):** https://doi.org/10.5281/zenodo.25530620
+**Zenodo DOI (v4):** https://doi.org/10.5281/zenodo.25549538
 **Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25181465
 **Hexagon preprint:** https://hexagonmath.org/2612.01986
 **Timestamp proofs:** https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/main/timestamps
 
-[Read the v4 paper](dark_matter_rotation_identifiability_v4.pdf) · [v4 LaTeX source](dark_matter_rotation_identifiability_v4.tex)
+[Read the v4 paper](dark_matter_rotation_identifiability_v5.pdf) · [v4 LaTeX source](dark_matter_rotation_identifiability_v5.tex)
 
 ## Abstract
 
