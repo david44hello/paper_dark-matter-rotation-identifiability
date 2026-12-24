@@ -1,7 +1,7 @@
 <!-- LIVE-LINKS-START -->
 **Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-24-000231](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000231&version=1).**
 
-All main theorems of the paper are proved using only Lean's three standard axioms, with no external results assumed.
+The formalized main theorems are proved using only Lean's three standard axioms, with no external results assumed (scope exceptions listed below).
 
 | Check | What it tells the reader | Result |
 |---|---|---|
