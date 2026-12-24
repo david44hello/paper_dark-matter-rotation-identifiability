@@ -1,0 +1,198 @@
+version: v0.4
+project:
+  name: >-
+    Earth's Rotation Breaks the Dark-Matter Mass–Velocity Degeneracy
+  description: >-
+    Ten compared theorems: Theorems 1 to 7, Proposition 1 and Lemma 1 of the paper, and the moment identity of
+    its Section 2. No published theorem is a hypothesis. A finite measure rho on pairs (lambda, v), with
+    lambda in a compact interval I = [lambda_-, lambda_+], 0 < lambda_- < lambda_+, and |v| <= V, V > 0, gives
+    at the detector velocity c the recoil spectrum B(E) + int q^(-1/2) 1{0 < E <= q} drho with q = lambda |v -
+    c|^2 and a background B. The detector velocity c(alpha, delta) runs over two tilted circles of speeds a, b
+    > 0, with the angle cosine d, |d| < 1. The energy window ends at U >= max(I) (V + a + b)^2. (Theorem 1) At
+    threshold zero, equal spectra for almost every energy at all phase pairs of a uniqueness set for
+    trigonometric polynomials give equal lambda marginals. For finite mixtures the number of species, all
+    lambda_j, all velocity measures and, almost everywhere on (0, U], the stationary background are
+    determined. The backgrounds are integrable on [0, U]. For b = 0 this fails: any two values of lambda have
+    halos with equal spectra if V is large enough. (Theorem 2) The same holds for backgrounds that are sums of
+    integrable periodic functions of alpha, of delta and of delta - M(alpha), for a smooth clock M with
+    M(alpha + 2 pi) = M(alpha) + 2 pi and M' > 0, and spectra that are equal for almost every energy and
+    phase. The sum of the background terms is determined almost everywhere, not the single terms. If M' is not
+    constant, an oblique projection recovers the annual harmonics, and its norm stays bounded for a fixed
+    difference of the two orders. (Theorem 3) At threshold zero and for all energies, the spectra at the
+    velocities of a set S determine every compactly supported joint measure, with stationary backgrounds of
+    finite moments, if and only if no nonzero real polynomial vanishes on S. If a polynomial of degree D >= 1
+    vanishes on S, an operator of exact order 2D with polynomial coefficients annihilates h(lambda |v - c|^2)
+    for all c in S and all smooth h. The polynomials that vanish on the two-cycle surface are the multiples of
+    one quartic, and 8 is the smallest order there. No nonzero polynomial vanishes on the range of a C^1 map
+    of R^3 whose derivative is invertible at one point. (Proposition 1) In the setting of Theorem 2 the
+    marginal and the background sum are determined for all compactly supported joint measures. Among those
+    with a fixed marginal M the joint measure is determined if and only if M dominates no positive multiple of
+    Lebesgue measure on an open interval in I. (Theorem 4) For a threshold T > 0 the conclusions of Theorem 2
+    hold on [T, U] if all recoil endpoints q on the support are at least T at all phases. Without this
+    condition the marginal on lambda > T/(4C) is determined, and for finite mixtures every species there, with
+    C = ab(1 - d)/2, or C = ab(1 + d)/2 if M' is not constant or the backgrounds do not depend on the phases.
+    For T > lambda (a + b)^2 velocities near zero give no signal. (Lemma 1) The orbital integral on SO(2N+1),
+    N >= 1, for nonnegative entries is given by a series, which for distinct entries and t != 0 is a
+    normalized determinant of spherical sinc functions. In two cases it is the characteristic function of a
+    rotation invariant probability measure on R^3 with bounded support. (Theorem 5) For K >= 1, 2K different
+    nodes in I, a weight h > 0 and a radial probability density of class C^(4K+2) that is supported in an
+    outer shell, there are two nonnegative halos with K species each, whose velocity measures have densities,
+    and a bounded nonnegative stationary background B_0. The spectrum of the first halo with B_0 and the
+    spectrum of the second halo without background differ by at most a constant times h (2ab)^(2K). The
+    weighted moments Q_j(D) = (j + 1/2) int_0^U E^(j - 1/2) D(E) dE of the difference D vanish for the orders
+    j below 2K, and the one of order 2K is h (|c|^2 - a^2 - b^2)^(2K), the first that can tell the halos apart. (Theorems 6 and 7) Let K >= 1 and lambda_+ < 2
+    m_N, where m_N is the mass of the nucleus. Events form a Poisson process with exposure n > 0, a phase
+    density and an efficiency that are bounded above and away from zero, and a class of bounded additive
+    periodic backgrounds that contains a positive constant plus every small nonnegative stationary function.
+    Let 0 < b <= b_0 <= 1, and for T > 0 let all species be visible at all phases. The minimax expected error
+    of K ordered parameters lambda_j with gaps at least gamma > 0 and with individual weights in a fixed
+    interval [w_-, w_+], 0 < w_- < w_+, and also of the K masses, is of the order min(1, n^(-1/2) b^(-2K)).
+    For at most K species without a gap and with total weight in a fixed interval [s_-, s_+], 0 < s_- < s_+,
+    the Wasserstein-1 error of the normalized lambda marginal is of the order min(1, (n^(-1/2)
+    b^(-2K))^(1/(2K-1))). The lower bounds need the envelope condition (15) on V and U, and in Theorem 6 room
+    for K points of I with gaps larger than gamma.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.ST, astro-ph.CO, hep-ph, math.FA]
+  msc2020: [62G05, 62C20, 44A12, 43A80, 85A05]
+sources:
+- title: "Earth's Rotation Breaks the Dark-Matter Mass–Velocity Degeneracy"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25181465
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25181465
+  relationship: formalizes
+  note: >-
+    Preprint, first version December 14, 2026. The formalization covers Theorems 1 to 7, Proposition 1, Lemma 1 and
+    the moment identity of Section 2, with the numbers of version 4. The numerical checks of Section 6 are not
+    covered.
+- title: "The Harish-Chandra integral: An introduction with examples"
+  authors: [Colin McSwiggen]
+  id: arXiv:1806.11155
+  type: article
+  location: https://arxiv.org/abs/1806.11155
+  relationship: background
+  note: >-
+    Eq. (4.18) of version 2 is the orbital integral of Harish-Chandra for the odd orthogonal groups. It is proved
+    here and not assumed.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Earth's Rotation Breaks the Dark-Matter Mass–Velocity Degeneracy
+  abstract: >-
+    Machine-checked proofs of the theorems of a paper on what one detector of nuclear recoils without
+    directional information can say about dark matter, if the masses, the number of species, the velocity
+    distributions and the backgrounds are unknown. The detector moves on two tilted circles, the annual and
+    the daily motion of the Earth, and the data are recoil spectra at the phases of both cycles. For finite
+    mixtures the exact spectra determine all masses, all three-dimensional velocity distributions and the
+    background, also for additive periodic backgrounds and a clock with a smooth increasing rate. For general
+    joint measures of mass and velocity with compact support, spectra at all energies and stationary
+    backgrounds of finite moments, the measure is determined if and only if no nonzero real polynomial
+    vanishes on the set of detector velocities, so it fails for two cycles, and there the smallest order of a
+    differential operator that annihilates all signals is 8. With an energy threshold T the part of the mass
+    distribution above an explicit bound is still determined. An orbital integral on SO(2N+1) gives pairs of
+    nonnegative halos with K species each whose spectra, up to a stationary background, differ by at most a
+    constant times b^(2K), with the daily speed b. This leads to matching upper and lower minimax bounds for a
+    Poisson process of events with exposure n, over halos whose weights lie between fixed positive bounds: the
+    smaller one of 1 and n^(-1/2) b^(-2K) for K masses with a fixed gap, and its power 1/(2K-1) in
+    Wasserstein-1 distance for masses that may merge. The lower bounds need the envelope condition (15) of the
+    paper, and the first one room for K masses with larger gaps. The file states all definitions of the model
+    with Mathlib as its only import. No published theorem is assumed.
+status:
+  scope: >-
+    The compared theorems state the numbered results of the paper and the identity of Section 2, for general
+    phase density and efficiency in Theorems 6 and 7. Theorem 5 is stated for radial densities with support in
+    the outer shell of Eq. (15), and the paper states Eq. (14) for every radial density with compact support.
+    Theorem 4 (1) and Proposition 1 are stated for spectra at almost all phase pairs, not for a uniqueness set
+    as in Theorem 1. Of the three remarks only the control case b = 0 of Remark 1 is stated. Not formalized are
+    the numerical checks, the physical examples and the tables of Section 6, and the examples that the paper
+    lists after Eq. (7). That the perturbations of Theorem 3 can be added to a positive density is not stated
+    separately. No published theorem is a hypothesis. CLAIM_MAP.tsv and
+    WHAT_TO_READ.md give the details.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The function H_N of Eq. (10) is defined by its Schur series, which includes repeated entries and t = 0,
+    and Lemma 1 proves the determinant formula. In Theorem 3 (1) Lean states that the functions L* chi have
+    integral zero, add nothing to the spectrum at any velocity of S and span a space of infinite dimension.
+    That they can be added to a positive density in both directions is an immediate consequence and is not
+    stated. The smallest order 8 consists of the bound in part (2) and of part (1) for the quartic. The bound
+    on the projection in Theorem 2 is stated for continuous periodic functions. The minimax rates are stated
+    as an estimator with an upper bound for all halos and backgrounds of the class, and a halo and a
+    background with a lower bound for every measurable estimator. In Theorem 7 the estimators of the lower
+    bound have finite first moment.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: DarkMatterRotation
+  statements:
+  - source: "Section 2, the map from mass to lambda and the moment identity, Eq. (1)."
+    lean: DarkMatterRotation.sec2_model_and_moment_representation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1, identification on two velocity cycles, and the case b = 0 of Remark 1."
+    lean: DarkMatterRotation.thm1_two_cycle_identifiability
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2, additive periodic backgrounds and nonuniform clocks, Eq. (4)."
+    lean: DarkMatterRotation.thm2_kepler_periodic_identifiability
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3, algebraic surfaces, annihilators of order 2D and smallest order 8."
+    lean: DarkMatterRotation.thm3_algebraic_surface_dichotomy
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 1, fixed marginal and recovery of the background, Eq. (7)."
+    lean: DarkMatterRotation.prop1_fixed_marginal_fiber_dichotomy
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4, positive energy threshold."
+    lean: DarkMatterRotation.thm4_positive_threshold_recovery
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 4.1 and Lemma 1, orbital integral on SO(2N+1), Eqs. (10) to (12). For N >= 1 and nonnegative entries. The determinant quotient is for distinct entries and t != 0."
+    lean: DarkMatterRotation.lem1_harish_chandra_quaternionic_pencil
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, two nonnegative halos with almost equal spectra, Eqs. (13) to (15). For K >= 1, h > 0 and a radial probability density of class C^(4K+2) with support in the outer shell of Eq. (15)."
+    lean: DarkMatterRotation.thm5_almost_coincident_halos
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6, minimax rate for separated masses."
+    lean: DarkMatterRotation.thm6_minimax_separated_masses
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7, minimax rate for merging masses."
+    lean: DarkMatterRotation.thm7_minimax_merging_masses
+    module: RegistryChallenge
+    status: proved

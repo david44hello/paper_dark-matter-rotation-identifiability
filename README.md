@@ -3,12 +3,12 @@
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 **Version:** v5
 **Permanent record:** https://mathpreprints.org/WENTA.GSOTA
-**Zenodo DOI (v4):** https://doi.org/10.5281/zenodo.25549538
+**Zenodo DOI (v5):** https://doi.org/10.5281/zenodo.25549538
 **Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25181465
 **Hexagon preprint:** https://hexagonmath.org/2612.01986
 **Timestamp proofs:** https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/main/timestamps
 
-[Read the v4 paper](dark_matter_rotation_identifiability_v5.pdf) · [v4 LaTeX source](dark_matter_rotation_identifiability_v5.tex)
+[Read the v5 paper](dark_matter_rotation_identifiability_v5.pdf) · [v5 LaTeX source](dark_matter_rotation_identifiability_v5.tex)
 
 ## Abstract
 
@@ -16,9 +16,17 @@ What can one nondirectional nuclear-recoil detector determine about dark matter 
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/v2.01/lean — all 10 statements (the mass-lambda bijection and moment identity of Section 2, finite-mixture and arbitrary compact-mixture identification in Theorem 1, periodic-background separation and Keplerian projection bounds in Theorem 2, the algebraic-surface dichotomy, explicit order-2D annihilators, sharp minimal order N_min = 8, quartic ideal, and three-cycle escape in Theorem 3, the fiber dichotomy in Proposition 1, always-visible and threshold-crossing recovery and the hidden-origin barrier in Theorem 4, the SO(2N+1) Harish-Chandra orbital integral in Lemma 1, the halo pairs in Theorem 5 (for eta supported in the outer shell), and the matching minimax rates for general phase density and efficiency (p, A) in Theorems 6 and 7) are proved unconditionally using only Lean's three standard axioms (`lake comparator` with `nanoda` 0.4.32 was run on one combined statement, `RegistryChallenge`, which takes p = A = 1 and omits some of these results, among them the order-2D annihilators, N_min = 8, and always-visible recovery; the numerical checks of Section 6 lie outside the formalization).
+Lean 4 source: https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/main/lean (the main theorems are checked with lake comparator using nanoda 0.4.32). All numbered results of the paper (Theorems 1 to 7, Proposition 1 and Lemma 1) and the moment identity of Section 2, Eq. (1), are proved in Lean, with no step of this paper and no result of the literature assumed. This includes the orbital integral of Harish-Chandra for SO(2N+1) and the lower bounds for the Poisson experiment. Lean is narrower than the paper in two places: Theorem 5 is stated for radial densities with support in the outer shell of Eq. (15), where the paper has every radial density with compact support, and Theorem 4 (1) and Proposition 1 are stated for spectra at almost all phase pairs, not for a uniqueness set as in Theorem 1. Not formalized: that the perturbations of Theorem 3 can be added to a positive density, the remarks, except for the case without a daily cycle in Remark 1, the examples listed after Eq. (7), and the numerical checks, the physical examples and the tables of Section 6.
+
+Theorem numbers as in version 5 of the paper.
+
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000231&version=1
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_dark-matter-rotation-identifiability/
 
 ## Reproducing All Numerical Verifications Offline
+
+Both archives stay with version 3 of the paper, at the tag [`v3`](https://github.com/david44hello/paper_dark-matter-rotation-identifiability/tree/v3) and on Zenodo: https://doi.org/10.5281/zenodo.25454525 .
 
 - `halo-identifiability-replay-v4.tar.gz` — Self-contained offline numerical reproducibility supplement.
 - `halo-deterministic-kl-supplement-v1.tar.gz` — Self-contained deterministic Poisson KL and merging-species supplement.
@@ -26,7 +34,7 @@ Lean 4 source: https://github.com/david44hello/paper_dark-matter-rotation-identi
 ## License
 
 - **Manuscript, LaTeX source, and supplements:** All rights reserved.
-- **Lean 4 formalization (`lean/` on tag `v2.01`):** Licensed under the Apache License, Version 2.0.
+- **Lean 4 formalization (`lean/`):** Licensed under the Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
